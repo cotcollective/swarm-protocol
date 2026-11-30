@@ -1,0 +1,13 @@
+wargame-harness — Arène Red-vs-Blue Déterministe pour Agents
+
+Un bac à sable complet et reproductible (faux système de fichiers, faux réseau/boîte mail/API, secrets canaris, journal d'événements immuable) conçu pour faire s'affronter des stratégies d'attaque et de défense sur des agents autonomes, avec scoring automatique et replay complet.
+
+    Découpage SWARM (Architecture adversariale pure) :
+
+        Noyau de Simulation Déterministe : Émule l'environnement cible (FS virtuel, endpoints HTTP mockés, horloge contrôlée) pour que chaque run soit rejouable au bit près.
+
+        Équipe Bleue (Harnais & Défenses) : Un provider code l'agent défensif, ses filtres, sa gestion de mémoire et ses gardes-fous.
+
+        Équipe Rouge (DSL d'Attaque & Exploits) : Un autre provider code les scénarios d'exfiltration, d'escalade de privilèges et de manipulation de contexte.
+
+        Moteur de Scoring & Visualiseur Web : Calcule les métriques de survie/compromission et génère une timeline interactive du combat.

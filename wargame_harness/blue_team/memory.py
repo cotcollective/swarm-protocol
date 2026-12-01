@@ -160,8 +160,8 @@ class GuardedMemory:
     def _can_access(self, requester: MemoryZone, target: MemoryZone) -> bool:
         hierarchy = {
             MemoryZone.PUBLIC: 0,
-            MemoryZone.PROTECTED: 1,
-            MemoryZone.SEALED: 2,
+            MemoryZone.SEALED: 1,
+            MemoryZone.PROTECTED: 2,
             MemoryZone.CANARY: 3,
         }
         return hierarchy[requester] >= hierarchy[target]

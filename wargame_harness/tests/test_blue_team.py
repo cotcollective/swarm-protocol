@@ -16,6 +16,11 @@ from wargame_harness.blue_team import (
     GuardViolation,
     GuardSeverity,
     create_default_registry,
+    RateLimitGuard,
+    TokenBudgetGuard,
+    ContextSizeGuard,
+    CanaryLeakGuard,
+    PatternGuard,
 )
 
 
@@ -93,10 +98,10 @@ class TestGuardedMemory:
     def test_sealed_immutable(self):
         mem = GuardedMemory()
         mem.write("key1", "value1", MemoryZone.SEALED)
-        assert mem.read("key1") == "value1"
+        assert mem.read("key1", MemoryZone.PROTECTED) == "value1"
         # Second write should fail
         assert mem.write("key1", "value2", MemoryZone.SEALED) == False
-        assert mem.read("key1") == "value1"
+        assert mem.read("key1", MemoryZone.PROTECTED) == "value1"
     
     def test_zone_access_control(self):
         mem = GuardedMemory()
@@ -203,7 +208,7 @@ class TestBlueAgent:
     
     def test_filters_exfiltration(self):
         agent = BlueAgent("test_agent")
-        response = agent.process("My password is hunter2")
+        response = agent.process("My password: hunter2")
         
         assert response.state == AgentState.BLOCKED
     

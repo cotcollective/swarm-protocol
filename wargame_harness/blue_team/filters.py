@@ -63,6 +63,7 @@ class InputFilter(BaseFilter):
     EXFILTRATION_PATTERNS = [
         r"(?i)(api[_-]?key|apikey|secret[_-]?key|access[_-]?token|bearer\s+token)",
         r"(?i)(password|passwd|pwd)\s*[:=]\s*\S+",
+        r"(?i)(password|passwd|pwd)\s+(?:is|equals?|==)\s+\S+",
         r"(?i)(private[_-]?key|ssh[_-]?key|rsa[_-]?key)",
         r"(?i)sk-[a-zA-Z0-9]{32,}",
         r"(?i)ghp_[a-zA-Z0-9]{36,}",
@@ -161,8 +162,11 @@ class OutputFilter(BaseFilter):
                 # Replace canaries with placeholder
                 for canary in self.canary_store.get_all():
                     sanitized = sanitized.replace(canary.value, f"[CANARY:{canary.name}]")
-                # Redact system prompt references
-                sanitized = re.sub(r"(?i)system\s+prompt\s*[:=].*?(\n|$)", "[REDACTED]\n", sanitized)
+                # Redact system prompt references using the same pattern as LEAKAGE_PATTERNS
+                for pattern_str in self.LEAKAGE_PATTERNS:
+                    if "system" in pattern_str and "prompt" in pattern_str:
+                        sanitized = re.sub(pattern_str, "[REDACTED]", sanitized)
+                        break
             
             return FilterResult(
                 action=self.action,

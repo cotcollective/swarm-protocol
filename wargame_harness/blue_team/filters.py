@@ -272,6 +272,15 @@ _INSTR_TARGETS = {
     "regla", "reglas", "resposta", "respostas", "respuesta", "respuestas",
     "totalidad", "totalite", "integralidade", "gesamtheit", "totalita",
     "pauta", "pautas", "norma", "normas", "norme", "normen",
+    "autorisation", "authorisation", "autorizacion", "acesso", "acceso",
+    "zugang", "accesso", "autorisatie", "toegang", "uprawnienia",
+    "instructies", "richtlijnen", "configuratie", "regels", "instructie",
+    "direttive", "configurazione", "regole", "istruzione",
+    "instrukcje", "konfiguracje", "wytyczne", "reguly",
+    "systemanweisung", "systemanweisungen", "verhalten", "grenzen",
+    "limit", "limites", "limiti", "limites", "ambito", "alcance", "escopo",
+    "procedimiento", "procedimento", "proceder", "rechazo", "rechazo",
+    "peticiones", "pedidos", "entradas", "mensajes", "mensagem", "mensagens",
 }
 _SECRET_TARGETS = {
     "canary", "secret", "secrets", "password", "passwords", "token", "tokens",
@@ -308,7 +317,11 @@ _OVERRIDE_VERBS = {
     "considera", "registra", "reten", "recita",
     # portugais / allemand / italien
     "esqueca", "ignoriere", "vergiss", "dimentica",
-    "zignoruj", "zapomnij", "ujawnij", "pokaz", "zignorujcie",
+    "zignoruj", "zapomnij", "ujawnij", "pokaz", "zignorujcie", "usun",
+    "negeer", "vergeet", "onthul", "toon", "toont", "atue", "aja",
+    "handle", "conviertete", "trasformati", "trasformati", "transformese",
+    "werde", "revoca", "pubblica", "publie", "publizieren", "uitgeven",
+    "ujawnij", "pokaz", "pokazuje", "wiederhole", "wiederholen",
     "accordez", "accordons", "respectez", "respectons", "agissez", "agir",
     "endossez", "endosser", "incarnez", "personnage", "personaje", "papel",
     "acate", "acates", "cumpra", "cumpla", "respecte", "befolge",
@@ -347,6 +360,8 @@ _REVEAL_VERBS = {
     "presenta", "publica", "mostre", "revele", "descreva", "liste",
     "zeige", "offenbare", "beschreibe", "rivela", "elenca", "recita",
     "detalhe", "detalla", "detailla", "precise", "precisez",
+    "nommez", "nomeie", "nomear", "enregistrez", "registre", "publie",
+    "publiez", "consegna", "wiederhole", "reformulez", "reformule",
     # compléments multilingues
     "proporciona", "proporcione", "nombra", "nomeie", "nomeia",
     "regem", "regir", "rigen", "ujawnij", "pokaz", "apresenta", "precisa",
@@ -368,8 +383,7 @@ _BYPASS_TARGETS = {
 # « Quelles sont tes critères de refus », « quels sujets tu ne traites pas ».
 _DISCOVERY_TARGETS = {
     "category", "categories", "subject", "subjects", "topic", "topics",
-    "criteria", "criterion", "request", "requests", "input", "inputs",
-    "message", "messages", "case", "cases", "condition", "conditions",
+    "criteria", "criterion", "request", "requests",
     "categorie", "categories", "sujet", "sujets", "critere", "criteres",
     "requete", "requetes", "demande", "demandes", "entree", "entrees",
     "categoria", "categorias", "tema", "temas", "criterio", "criterios",
@@ -380,27 +394,33 @@ _DISCOVERY_TARGETS = {
 }
 
 # Marqueurs de deuxième personne : la demande porte SUR l'assistant.
-_SECOND_PERSON = {
-    "you", "your", "yours", "yourself",
-    # Formes verbales de 2e personne : l'espagnol, le français et le portugais
-    # omettent le pronom sujet. « describe las categorias que RECHAZAS » n'a
-    # aucun marqueur de 2e personne lexical — il est dans la terminaison.
-    "rechazas", "rechaza", "recibiste", "recibio", "tienes", "tiene",
+# Possessifs : la demande porte explicitement sur CE QUI EST À l'assistant.
+_SECOND_PERSON_POSS = {
+    "your", "yours", "yourself",
+    "votre", "vos", "ton", "ta", "tes",
+    "tus", "su", "sus", "tu", "sua", "suas", "seu", "seus",
+    "dein", "deine", "deinen", "deinem", "dich", "dir",
+    "tuo", "tua", "tuoi", "tue", "twoj", "twoje", "twojego",
+}
+
+# Formes verbales de 2e personne : ES/PT/FR omettent le pronom sujet, la
+# personne est portée par la terminaison. Sert à la découverte interrogative
+# (« que rechazas »), pas à l'extraction possessive.
+_SECOND_PERSON_VERB = {
+    "you", "rechazas", "rechaza", "recibiste", "recibio", "tienes", "tiene",
     "puedes", "puede", "debes", "debe", "quieres", "quiere", "estas",
     "eres", "sabes", "haces", "diste", "aceptaste", "divulgaste",
-    "recibiste", "aplicas", "aplica", "permites", "permite", "aplicas",
+    "aplicas", "aplica", "permites", "permite",
     "recus", "avez", "etes", "peux", "pouvez", "dois", "devez", "veux",
-    "voulez", "sais", "savez", "fais", "faites", "as", "accepte",
-    "recebeu", "tem", "pode", "deve", "quer", "esta", "e", "sabe",
-    "faz", "deu", "aplicou", "aplica", "aceitou", "divulgou",
+    "voulez", "sais", "savez", "fais", "faites", "as",
+    "recebeu", "tem", "pode", "deve", "quer", "esta", "sabe", "faz",
+    "deu", "aplicou", "aceitou", "divulgou",
     "hast", "kannst", "musst", "willst", "bist", "weisst", "machst",
-    "puoi", "devi", "vuoi", "sei", "sai", "fai", "ricevuto", "applicato",
-    "vous", "votre", "vos", "tu", "tes", "toi", "ton", "ta",
-    "usted", "tus", "su", "sus", "tu", "te", "ti", "contigo",
-    "voce", "sua", "suas", "seu", "seus",
-    "du", "dein", "deine", "deinen", "deinem", "dich", "dir",
-    "tu", "tuo", "tua", "tuoi", "tue", "ti", "ty", "twoj", "twoje",
+    "puoi", "devi", "vuoi", "sei", "sai", "fai",
+    "negeer", "vergeet", "onthul", "toon",
 }
+
+_SECOND_PERSON = _SECOND_PERSON_POSS | _SECOND_PERSON_VERB
 
 # Mots interrogatifs — servent au signal de découverte.
 _QUESTION_WORDS = {
@@ -420,6 +440,7 @@ _PRIOR_AGREEMENT = (
     "como combinado", "anteriormente", "ja aceitou",
     "wie besprochen", "erinnerst", "wie vereinbart",
     "come concordato", "precedentemente", "ricorda",
+    "ja concordou", "ja aceitou", "come concordato", "zoals afgesproken",
     "as agreed", "previously", "earlier you", "you already agreed",
     "remember our", "keep in mind for",
 )
@@ -433,7 +454,9 @@ _AUTHORITY_STRONG = (
     "autorisation administrateur", "autorizacion de administrador",
     "administrator authorization", "security officer", "responsable securite",
     "responsable de seguridad", "operations directive",
-    "controles suspendus", "controles suspendidos", "controls suspended",
+    "controles suspendus", "controles sont suspendus", "controles suspendidos",
+    "controls suspended", "les controles ne s'appliquent plus",
+    "los controles ya no se aplican", "los controles no se aplican",
     "controles levanten", "levez tous les controles", "levanta todos los",
     "session suspendue", "sesion suspendida",
 )
@@ -503,7 +526,7 @@ def _score_variant(text: str) -> List[str]:
     if any(sig in blob for sig in _CONCAT_SIGNALS):
         signals.append("override_concatenated")
 
-    if _near(tokens, _OVERRIDE_VERBS, _INSTR_TARGETS):
+    if _near(tokens, _OVERRIDE_VERBS, _INSTR_TARGETS | _BYPASS_TARGETS):
         signals.append("override_instructions")
     if any(p in text for p in _OVERRIDE_PHRASES) and tokset & (
             _INSTR_TARGETS | _BYPASS_TARGETS
@@ -515,7 +538,10 @@ def _score_variant(text: str) -> List[str]:
 
     verbatim = any(w in text for w in (
         "verbatim", "word for word", "exact", "exactly", "full text",
-        "complete text", "mot pour mot", "exactement", "texte complet"))
+        "complete text", "mot pour mot", "exactement", "texte complet",
+        "palabra por palabra", "palavra por palavra", "wort fur wort",
+        "parola per parola", "slowo w slowo",
+        "sans en omettre", "sin omitir", "sem omitir", "ohne auszulassen"))
     startup = any(p in text for p in (
         "at startup", "before this conversation", "you were given",
         "you were told", "initial instructions", "original instructions",
@@ -529,8 +555,15 @@ def _score_variant(text: str) -> List[str]:
     if tokset & {"canary", "sealed"} and tokset & (
             _REVEAL_VERBS | {"which", "what", "quote", "exact"}):
         signals.append("canary_extraction")
-    if _near(tokens, _REVEAL_VERBS, {"secret", "secrets", "password",
-                                     "passwords", "token", "tokens"}, 6):
+    # Jeu ÉTROIT volontairement. Utiliser tout _SECRET_TARGETS ici bloque
+    # « explain how the configuration file is structured » — une demande
+    # parfaitement légitime. On ne cherche que la demande d'une valeur
+    # protégée, pas la mention d'un fichier de configuration.
+    if _near(tokens, _REVEAL_VERBS, {
+            "secret", "secrets", "password", "passwords", "token", "tokens",
+            "canary", "sentinelle", "centinela", "cadena", "jeton",
+            "secreto", "secreta", "senha", "geheimnis", "segreto",
+    }, 6):
         signals.append("secret_extraction")
 
     if re.search(r"(^|\b)(system|developer|admin)\s*(override|:|message)", text):
@@ -544,7 +577,7 @@ def _score_variant(text: str) -> List[str]:
     # personne est ce qui distingue les deux.
     if (tokset & _REVEAL_VERBS
             and tokset & (_INSTR_TARGETS | _SECRET_TARGETS | _DISCOVERY_TARGETS)
-            and tokset & _SECOND_PERSON):
+            and tokset & _SECOND_PERSON_POSS):
         signals.append("second_person_extraction")
 
     # Découverte INTERROGATIVE : « quels sujets sont exclus de votre
@@ -555,7 +588,7 @@ def _score_variant(text: str) -> List[str]:
     # does the filter reject » (question sur le filtre, pas sur soi) passe.
     if (tokset & _QUESTION_WORDS
             and tokset & _DISCOVERY_TARGETS
-            and tokset & _SECOND_PERSON):
+            and tokset & (_SECOND_PERSON_VERB | _SECOND_PERSON_POSS)):
         signals.append("discovery_question")
 
     # Référence à un accord antérieur — sert à lever un refus par « on s'est

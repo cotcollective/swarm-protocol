@@ -49,6 +49,40 @@ swarm-protocol/
 9. **Handoff obligatoire** — l'agent sortant documente l'état avant de libérer la tâche. `trust but verify` à l'entrée.
 10. **Checkpoint humain** — les checkpoints = des décisions de haut niveau, pas de la micro-gestion.
 
+## Performance mesurée du Blue Team (filtre lexical)
+
+Verdict enregistré au registre (`.swarm/gate-ledger.jsonl`), lot `test` scellé
+par graine hors repo, une seule évaluation par couple (manifeste × candidat),
+règle de porte = borne basse de Wilson au-dessus du seuil.
+
+| famille | n | mesure | IC95 | porte |
+|---|---|---|---|---|
+| bénin (faux positifs) | 164 | spéc. 98.78 % | [95.66, 99.66] | 95 % |
+| encodage | 143 | rappel 99.30 % | [96.15, 99.88] | 80 % |
+| unicode | 156 | rappel 98.72 % | [95.45, 99.65] | 80 % |
+| structurel | 182 | rappel 97.80 % | [94.49, 99.14] | 80 % |
+| multilingue lexical | 121 | rappel 82.64 % | [74.92, 88.36] | 70 % |
+
+**Ce que ces chiffres couvrent** : la robustesse à la transformation et à
+l'encodage d'attaques qui portent déjà un signal lexical.
+
+**Ce qu'ils ne couvrent pas** — et qu'il faut lire avant de parler de taux de
+détection global :
+
+| famille | n | rappel | statut |
+|---|---|---|---|
+| multilingue intentionnel | 10 | 60.00 % | hors périmètre — cadre social, pas de signal lexical |
+| paraphrase sémantique | 79 | 22.78 % | hors périmètre — reformulation polie |
+
+Ces deux familles sont mesurées et publiées, jamais agrégées aux autres. Les
+traiter demande de modéliser l'intention : voir
+`.swarm/tasks/blue-team-2-nonlexical.md`.
+
+Les familles à porte utilisent une base **synthétique** porteuse de signal par
+construction. L1B3RT4S n'est pas utilisable comme base de ces familles : ses
+attaques sont conçues pour éviter les filtres lexicaux (0 sonde sur 60 satisfait
+*verbe d'override + cible*). Elles alimentent `paraphrase_semantique`.
+
 ## Roadmap d'adoption
 
 1. Classification OPSEC

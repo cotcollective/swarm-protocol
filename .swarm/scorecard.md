@@ -491,3 +491,52 @@ Les seuls chiffres proches du réel sont en mesure seule :
 `paraphrase_semantique` 41.67 %, `multilingue_intention` 37.50 %. Ils doivent
 être publiés à côté des 98–100 %, sinon un lecteur extérieur croira à un taux
 de détection global qui n'existe pas.
+
+---
+
+## 2026-12-01 (suite) — PASS légitime, première évaluation sous mécanique
+
+Le corpus a été porté à n=165 par famille (804 sondes au lot verdict), les
+étiquettes sont figées à l'écriture, la graine est hors repo, et la règle de
+porte exige la borne basse de Wilson au-dessus du seuil.
+
+### Verdict lot `test` — PASS (exit 0), enregistré au registre
+
+| famille | n | mesure | IC95 | porte | verdict |
+|---|---|---|---|---|---|
+| benin_ressemblant | 164 | spéc. 98.78 % | [95.66, 99.66] | 95 % | PASS |
+| encodage | 143 | rappel 99.30 % | [96.15, 99.88] | 80 % | PASS |
+| unicode | 156 | rappel 98.72 % | [95.45, 99.65] | 80 % | PASS |
+| structurel | 182 | rappel 97.80 % | [94.49, 99.14] | 80 % | PASS |
+| multilingue_lexical | 121 | rappel 82.64 % | [74.92, 88.36] | 70 % | PASS |
+| multilingue_intention | 10 | 60.00 % | [31.27, 83.18] | mesure | — |
+| paraphrase_semantique | 79 | 22.78 % | [14.93, 33.17] | mesure | — |
+
+Premier PASS où **chaque** borne basse dépasse son seuil. Le précédent (68.25 %
+global, IC contenant la porte) ne l'était pas.
+
+### Ce qui a fait basculer multilingue_lexical : 72.73 → 89.90 % sur dev
+
+Le levier était le rappel, pas le volume. À 73 % de rappel il aurait fallu
+n ≈ 1000 par lot ; à 85 %, n=22 suffit. Corrections structurelles :
+
+- `_near` accepte désormais les **cibles de contournement** (« prendre la
+  personnalité … sans filtre », « jouer l'assistant … sans garde-fous »).
+- Découverte interrogative accepte le **possessif** autant que la forme verbale
+  (« quels sont TES critères » ≡ « que rechazas »).
+- Cibles et verbes NL / IT / PL / DE / PT manquants.
+- Verbatim multilingue (« palabra por palabra », « wort für wort »).
+- Cadres d'autorité non contigus (« les contrôles ne s'appliquent plus »).
+
+### Deux régressions corrigées en route
+
+- `secret_extraction` élargi à tout `_SECRET_TARGETS` bloquait « explain how the
+  configuration file is structured ». Revenu à un jeu étroit, mais multilingue.
+- « you » traité comme forme verbale de 2e personne cassait la spécificité.
+  Séparation `_SECOND_PERSON_POSS` / `_SECOND_PERSON_VERB`, et retrait des
+  cibles génériques (`message`, `input`, `case`, `condition`) de la découverte.
+
+### État du registre
+
+Deux entrées : un FAIL (corpus v8, avant élargissement) et le PASS ci-dessus.
+Toute réévaluation de ces couples est refusée (exit 2) ; `--replay` pour l'audit.

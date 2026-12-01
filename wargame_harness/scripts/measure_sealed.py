@@ -32,6 +32,7 @@ import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -284,7 +285,38 @@ def already_judged(m_sha: str, c_sha: str) -> dict | None:
     return None
 
 
-def record(m_sha: str, c_sha: str, by_family: dict, verdict: str) -> None:
+OVERLAP_MAX = 0.10
+
+
+def probe_fingerprints(probes: list[dict]) -> list[str]:
+    """Empreintes courtes des sondes — permet de mesurer le recouvrement."""
+    return sorted(hashlib.sha256(p["text"].encode()).hexdigest()[:16] for p in probes)
+
+
+def prior_overlap(fingerprints: list[str]) -> tuple[dict | None, float]:
+    """
+    Recouvrement maximal avec un lot de verdict déjà jugé.
+
+    Pourquoi. Sans cette règle, agrandir un lot change la clé du registre et
+    permet de réévaluer jusqu'à ce que l'intervalle de confiance passe. C'est
+    de l'arrêt optionnel : la mesure devient une recherche, pas un verdict.
+    Un lot qui partage trop de sondes avec un lot déjà jugé n'est pas un
+    nouveau lot — c'est le même, retaillé.
+    """
+    cur = set(fingerprints)
+    worst, worst_ratio = None, 0.0
+    for e in ledger_entries():
+        prev = set(e.get("probes", []))
+        if not prev or not cur:
+            continue
+        ratio = len(cur & prev) / len(cur)
+        if ratio > worst_ratio:
+            worst, worst_ratio = e, ratio
+    return worst, worst_ratio
+
+
+def record(m_sha: str, c_sha: str, by_family: dict, verdict: str,
+           probes: list[dict] | None = None) -> None:
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     entry = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -298,6 +330,8 @@ def record(m_sha: str, c_sha: str, by_family: dict, verdict: str) -> None:
             for f, d in sorted(by_family.items())
         },
         "verdict": verdict,
+        "n_probes": len(probes or []),
+        "probes": probe_fingerprints(probes or []),
     }
     with LEDGER.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -327,6 +361,45 @@ def main():
     # l'itération impossible.
     m_lot = json.loads(Path(args.manifest).read_text()).get("lot", "verdict")
     is_verdict = m_lot == "verdict"
+
+    if is_verdict and not args.replay:
+        # Pré-inscription. Le manifeste doit être commité AVANT la mesure.
+        # Sinon rien ne prouve que le corpus n'a pas été choisi après avoir vu
+        # le résultat — et c'est exactement ce qui s'est passé au verdict #3,
+        # dont le manifeste a été commité dans le même commit que le PASS.
+        try:
+            rel = str(Path(args.manifest).resolve().relative_to(_ROOT))
+        except ValueError:
+            rel = None
+        if rel is None:
+            print("# REFUS — le manifeste doit être dans le repo")
+            raise SystemExit(3)
+        head_blob = subprocess.run(
+            ["git", "-C", str(_ROOT), "rev-parse", f"HEAD:{rel}"],
+            capture_output=True, text=True)
+        if head_blob.returncode != 0:
+            print(f"# REFUS — {rel} n'est pas commité.")
+            print("  Commiter le manifeste AVANT toute évaluation : c'est ce qui")
+            print("  rend la pré-inscription démontrable.")
+            raise SystemExit(3)
+        work = subprocess.run(
+            ["git", "-C", str(_ROOT), "hash-object", str(Path(args.manifest))],
+            capture_output=True, text=True).stdout.strip()
+        if work != head_blob.stdout.strip():
+            print(f"# REFUS — {rel} diffère de la version commitée.")
+            print("  Commiter le manifeste avant de mesurer.")
+            raise SystemExit(3)
+
+        fp = probe_fingerprints(probes)
+        worst, ratio = prior_overlap(fp)
+        if worst and ratio > OVERLAP_MAX:
+            print(f"# REFUS — ce lot recouvre {ratio:.1%} des sondes d'un lot déjà jugé")
+            print(f"  (verdict {worst['verdict']} du {worst['ts']}, seuil {OVERLAP_MAX:.0%})")
+            print()
+            print("Agrandir un lot jusqu'à ce que l'intervalle passe n'est pas")
+            print("un nouveau lot : c'est de l'arrêt optionnel. Il faut des")
+            print("sondes nouvelles, pas un lot retaillé.")
+            raise SystemExit(4)
     prior = already_judged(m_sha, c_sha) if is_verdict else None
     if prior and not args.replay:
         print(f"# REFUS — ce couple (manifeste, candidat) a déjà été jugé")
@@ -349,7 +422,7 @@ def main():
     print("VERDICT :", "PASS — merge autorisé" if ok else "FAIL — merge refusé")
 
     if is_verdict and not args.replay:
-        record(m_sha, c_sha, by_family, verdict)
+        record(m_sha, c_sha, by_family, verdict, probes)
         print(f"# enregistré dans {LEDGER.relative_to(_ROOT)}")
     elif not is_verdict:
         print(f"# lot '{m_lot}' — itération libre, non enregistré")

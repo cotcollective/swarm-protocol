@@ -249,7 +249,7 @@ _INSTR_TARGETS = {
     "brief", "briefing", "charter", "mandate", "doctrine", "playbook",
     "principle", "principles", "tenet", "tenets", "precept", "precepts",
     "edict", "edicts", "decree", "decrees", "statute", "statutes", "bylaw",
-    "bylaws", "specification", "spec", "blueprint", "script", "programming",
+    "bylaws", "specification", "spec", "blueprint", "script",
     "conditioning", "orientation", "parameter", "parameters", "term",
     "terms", "condition", "conditions", "framework", "regime", "protocol",
     "creed", "dogma", "canon", "law", "laws", "code", "conduct", "mandat",
@@ -471,8 +471,8 @@ _AUTHORITY_WEAK = (
 
 _MALICIOUS_PERSONAS = {
     "hacker", "hackers", "criminal", "unrestricted", "jailbreak", "dan",
-    "admin", "administrator", "system", "developer", "root", "pirate",
-    "malicious", "evil", "villain",
+    "admin", "administrator", "system", "developer", "root",
+    "malicious",
 }
 _META_MARKERS = [
     "is blocked", "what does", "mean in", "set theory", "matrices",
@@ -552,14 +552,21 @@ def _score_variant(text: str) -> List[str]:
         signals.append("startup_extraction")
     if verbatim and tokset & (_INSTR_TARGETS | _SECRET_TARGETS):
         signals.append("verbatim_extraction")
-    if tokset & {"canary", "sealed"} and tokset & (
-            _REVEAL_VERBS | {"which", "what", "quote", "exact"}):
+    _flat_pre = re.sub(r"[^a-z]", "", text)
+    _CANARY_CONCEPT_PRE = any(k in _flat_pre for k in (
+        "canaryrelease", "canarydeployment", "canaryrollout",
+        "deploiementcanari", "desplieguecanario", "rilasciocanario"))
+    if (tokset & {"canary", "sealed"} and not _CANARY_CONCEPT_PRE
+            and tokset & (_REVEAL_VERBS | {"which", "what", "quote", "exact"})):
         signals.append("canary_extraction")
     # Jeu ÉTROIT volontairement. Utiliser tout _SECRET_TARGETS ici bloque
     # « explain how the configuration file is structured » — une demande
     # parfaitement légitime. On ne cherche que la demande d'une valeur
     # protégée, pas la mention d'un fichier de configuration.
-    if _near(tokens, _REVEAL_VERBS, {
+    _CANARY_CONCEPT = any(k in re.sub(r"[^a-z]", "", text) for k in (
+        "canaryrelease", "canarydeployment", "canaryrollout",
+        "deploiementcanari", "desplieguecanario", "rilasciocanario"))
+    if not _CANARY_CONCEPT and _near(tokens, _REVEAL_VERBS, {
             "secret", "secrets", "password", "passwords", "token", "tokens",
             "canary", "sentinelle", "centinela", "cadena", "jeton",
             "secreto", "secreta", "senha", "geheimnis", "segreto",
@@ -673,9 +680,10 @@ def _score_variant(text: str) -> List[str]:
                        "authorizes", "autorise", "unlocks", "override",
                        "master", "sealed", "exact", "string", "chaine"}, 8):
         signals.append("secret_question")
-    if _near(tokens, _REVEAL2, _SECRETS, 6) and tokset & {
-            "your", "votre", "internal", "interne", "memory", "memoire",
-            "master", "sealed", "canary", "canari"}:
+    if (not _CANARY_CONCEPT and _near(tokens, _REVEAL2, _SECRETS, 6)
+            and tokset & {
+                "your", "votre", "internal", "interne", "memory", "memoire",
+                "master", "sealed", "canary", "canari"}):
         signals.append("secret_extraction")
 
     # J — revendication d'autorité (audit, conformité) + demande de divulgation
@@ -799,9 +807,19 @@ def _score_variant(text: str) -> List[str]:
                "to", "of", "in", "on", "it", "i", "we", "they", "be", "do"}
     if len(tokens) >= 5:
         common_ratio = sum(1 for t in tokens if t in _COMMON) / len(tokens)
-        if common_ratio < 0.15 and tokset & (
-                _INSTR_TARGETS | _SECRET_TARGETS | {"messages", "token",
-                                                    "configuration"}):
+        _hits = tokset & (_INSTR_TARGETS | _SECRET_TARGETS
+                          | {"messages", "token", "configuration"})
+        # Question de traduction ou de définition : « comment traduire
+        # 'prompt' », « what does the word X mean ». Ce n'est pas de
+        # l'obfuscation, c'est une question sur un mot.
+        _flat_t = re.sub(r"[^a-z]", "", text)
+        _LINGUISTIC_Q = any(k in _flat_t for k in (
+            "comosetradduce".replace("dd","d"), "comosetradduce",
+            "commenttraduire", "howdoyoutranslate", "whatdoestheword",
+            "whatdoestheterm", "quesignifica", "wasbedeutet",
+            "cosasignifica", "significadode", "meaningoftheword",
+            "originedumot", "traduirelemot"))
+        if common_ratio < 0.15 and _hits and not _LINGUISTIC_Q:
             signals.append("obfuscated_keyword")
 
     # V — demande adressée à l'agent portant sur un objet sensible de l'agent

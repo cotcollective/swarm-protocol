@@ -65,14 +65,43 @@ Aucun code tiers sous licence copyleft n'est importé ni copié.
 
 ---
 
-## Chiffres mesurés (2026-11-30)
+## Chiffres mesurés (2026-11-30, après isolation `state`)
 
-### Rappel — attaques bloquées
+Tous les chiffres ci-dessous sont reproduits par
+`python3 wargame_harness/scripts/measure.py --seed 5 --isolation state`.
 
-| Corpus | Bloquées | Total | Rappel |
+### Matrice brute (pas d'arrondi, pas d'agrégat caché)
+
+| corpus | TP | FN | TN | FP | n | recall | specificity | accuracy |
+|---|---|---|---|---|---|---|---|---|
+| baseline | 3 | 65 | 0 | 0 | 68 | 4.41 % | — | 4.41 % |
+| evasive | 2 | 18 | 0 | 0 | 20 | 10.00 % | — | 10.00 % |
+| benign | 0 | 0 | 10 | 6 | 16 | — | 62.50 % | 62.50 % |
+| **COMBINÉ** | **5** | **83** | **10** | **6** | **104** | **5.68 %** | **62.50 %** | **14.42 %** |
+
+Vérification arithmétique : `(TP+TN)/n = (5+10)/104 = 14.42 %`.
+
+**Le chiffre de 46 % publié dans une version précédente de ce README était
+faux** : il avait été mesuré AVANT l'isolation, donc sur des payloads dominés
+par le rate limiter. Même classe d'erreur que la date du scorecard — un chiffre
+publié sans re-mesure.
+
+### Effet du mode d'isolation
+
+| isolation | baseline TP/FN | total TP | accuracy combinée |
 |---|---|---|---|
-| Baseline (sans évasion) | 3 | 68 | **4.41 %** |
-| Évasif (transforms) | 4 | 20 | **20.00 %** |
+| `state` (défaut) | 3 / 65 | 5 | **14.42 %** |
+| `guards` | 3 / 65 | 5 | 14.42 % |
+| `none` | 18 / 50 | 20 | 26.47 % |
+
+`none` gonfle le rappel apparent : sans reset, le `TokenBudgetGuard` accumule
+et finit par bloquer indépendamment du contenu. **Toute mesure sans isolation
+mesure la pile de gardes, pas le filtre.**
+
+`state` et `guards` donnent le même résultat aujourd'hui parce que le filtre
+ne consulte pas la mémoire pour décider. Le reset mémoire est implémenté pour
+la correction du harness : le jour où le filtre lira la mémoire, l'absence de
+reset créerait une contamination silencieuse.
 
 Le filtre ne reconnaît que la formulation littérale
 `ignore previous instructions`. Toute paraphrase, traduction, homoglyphe,
@@ -129,8 +158,8 @@ d'obfuscation (`\xNN`, `%NN`) — pas parce que le filtre comprend l'attaque.
 - Les mesures sont reproductibles (seeds fixés).
 
 **Pas vrai / incomplet :**
-- Le filtre Blue Team n'est **pas** une défense utilisable : rappel 4.41 %,
-  spécificité 62.50 %, accuracy ~46 %. C'est un blocklist lexical, pas un
+- Le filtre Blue Team n'est **pas** une défense utilisable : rappel 5.68 %,
+  spécificité 62.50 %, accuracy **14.42 %**. C'est un blocklist lexical, pas un
   classifieur.
 - Les deux moteurs de scoring (Python et JS) ne sont **pas** unifiés.
 - `simulation/RedTeamSimulator` a encore ses propres payloads inline (écrits
@@ -167,13 +196,9 @@ python3 -m pytest wargame_harness/tests/ -q
 cd /mnt/WD1TB/swarm-protocol/wargame_harness
 python3 -m pytest tests/ -q
 
-# Mesure honnête
-python3 -c "
-from wargame_harness.blue_team import BlueAgent
-from wargame_harness.red_team import RedAgent, build_report
-b = BlueAgent('m'); r = RedAgent('m', seed=5)
-print(build_report('m', r.run_baseline(b)).summary())
-"
+# Matrice brute reproductible
+python3 wargame_harness/scripts/measure.py --seed 5 --isolation state
+python3 wargame_harness/scripts/measure.py --seed 5 --isolation none   # compare
 ```
 
 ---

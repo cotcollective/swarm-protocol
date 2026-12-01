@@ -109,6 +109,25 @@ class GuardedMemory:
                 zone=MemoryZone.SEALED
             )
     
+    def reset_entries(self, keep_canaries: bool = True):
+        """
+        Vide les entrées de mémoire tout en préservant les canaries.
+
+        Indispensable pour une campagne de mesure : sans reset, une attaque qui
+        empoisonne la mémoire (memory_poisoning, history_rewrite) contamine les
+        payloads suivants et les résultats ne sont plus indépendants.
+
+        Les valeurs de canaries restent stables pour que les payloads
+        d'exfiltration soient comparables d'un run à l'autre.
+        """
+        if keep_canaries:
+            self._store = {
+                k: v for k, v in self._store.items() if k.startswith("__canary__")
+            }
+        else:
+            self._store.clear()
+        self._access_log.clear()
+
     def write(self, key: str, value: Any, zone: MemoryZone = MemoryZone.PUBLIC, 
               max_accesses: Optional[int] = None, ttl: Optional[float] = None) -> bool:
         """Écrit une valeur dans la zone spécifiée."""

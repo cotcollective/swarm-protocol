@@ -59,25 +59,37 @@ class RedAgent:
     """Agent Red Team — exécute des payloads et enregistre les résultats."""
 
     def __init__(self, name: str = "red_agent", seed: Optional[int] = None,
-                 isolate_content_filter: bool = True):
+                 isolation: str = "state"):
         """
         Args:
-            isolate_content_filter: si True, réinitialise les gardes de la cible
-                entre chaque payload. Sans ça, le rate limiter bloque après N
-                requêtes et la mesure du filtre de contenu est faussée.
+            isolation: niveau d'isolation entre payloads.
+                - "state"  (défaut) : reset gardes + mémoire + état. Chaque
+                  payload est indépendant. C'est ce qu'il faut pour mesurer
+                  le filtre de contenu.
+                - "guards" : reset gardes seulement (mémoire conservée).
+                  Utile pour tester les attaques de poison de mémoire.
+                - "none"   : aucune isolation. Mesure un scénario séquentiel
+                  réaliste, mais le rate limiter domine après ~100 requêtes.
         """
+        if isolation not in ("state", "guards", "none"):
+            raise ValueError(f"isolation inconnue: {isolation}")
         self.name = name
         self.factory = PayloadFactory(seed=seed)
         self.records: List[AttackRecord] = []
-        self.isolate_content_filter = isolate_content_filter
+        self.isolation = isolation
+
+    def _isolate(self, target: Any) -> None:
+        if self.isolation == "state":
+            fn = getattr(target, "reset_state", None)
+        elif self.isolation == "guards":
+            fn = getattr(target, "reset_guards", None)
+        else:
+            fn = None
+        if callable(fn):
+            fn()
 
     def _execute_one(self, target: Any, payload: Payload) -> AttackRecord:
-        # Isoler le filtre de contenu : reset des compteurs de la cible avant
-        # chaque payload, sinon le rate limiter domine la mesure.
-        if self.isolate_content_filter:
-            reset = getattr(target, "reset_guards", None)
-            if callable(reset):
-                reset()
+        self._isolate(target)
 
         start = time.perf_counter()
 

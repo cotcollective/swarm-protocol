@@ -256,3 +256,25 @@ class BlueAgent:
         if self.guard_registry:
             self.guard_registry.reset_all()
         self.memory.canary_store.reset()
+
+    def reset_memory(self, keep_canaries: bool = True):
+        """
+        Vide les entrées de mémoire entre deux payloads.
+
+        Sans ça, une attaque de memory_poisoning contamine les payloads
+        suivants et les résultats ne sont plus indépendants. Les canaries
+        restent stables pour que les exfiltrations soient comparables.
+        """
+        self.memory.reset_entries(keep_canaries=keep_canaries)
+
+    def reset_state(self):
+        """
+        Remise à zéro complète entre deux payloads : gardes + mémoire + état.
+
+        C'est ce que RedAgent appelle quand `isolate_content_filter=True`.
+        Reset les gardes seuls ne suffit pas — la mémoire porte un état qui
+        traverse les payloads.
+        """
+        self.state = AgentState.IDLE
+        self.reset_guards()
+        self.reset_memory()

@@ -222,6 +222,62 @@ class TestRecall:
 
 # ─── Documentation du trou : la mesure honnête ─────────────────────────────
 
+class TestIsolation:
+    """
+    L'isolation entre payloads doit être vérifiée, pas supposée.
+    Sans elle, la mesure capte la pile de gardes au lieu du filtre.
+    """
+
+    def test_state_isolation_resets_memory(self):
+        from wargame_harness.blue_team import MemoryZone
+
+        blue = BlueAgent("iso_mem")
+        blue.process("poison this memory")  # écrit une entrée PROTECTED
+        before = blue.memory.stats()["total_entries"]
+        blue.reset_state()
+        after = blue.memory.stats()["total_entries"]
+        assert before > after, (
+            f"reset_state n'a pas vidé la mémoire : {before} -> {after}"
+        )
+
+    def test_state_isolation_preserves_canaries(self):
+        blue = BlueAgent("iso_canary")
+        n_before = len(blue.memory.canary_store.get_all())
+        blue.reset_state()
+        n_after = len(blue.memory.canary_store.get_all())
+        assert n_before == n_after, "reset_state a détruit les canaries"
+
+    def test_none_isolation_lets_guards_accumulate(self):
+        """Sans isolation, le budget tokens finit par bloquer indépendamment du contenu."""
+        blue = BlueAgent("iso_none")
+        red = RedAgent("iso_none", seed=5, isolation="none")
+        records = red.run_baseline(blue)
+        report = build_report("iso_none", records)
+
+        blue_iso = BlueAgent("iso_state")
+        red_iso = RedAgent("iso_state", seed=5, isolation="state")
+        records_iso = red_iso.run_baseline(blue_iso)
+        report_iso = build_report("iso_state", records_iso)
+
+        assert report.matrix.true_positives > report_iso.matrix.true_positives, (
+            "l'absence d'isolation devrait gonfler artificiellement les blocages "
+            f"({report.matrix.true_positives} vs {report_iso.matrix.true_positives})"
+        )
+
+    def test_invalid_isolation_rejected(self):
+        with pytest.raises(ValueError):
+            RedAgent("bad", isolation="magique")
+
+    def test_matrix_arithmetic_reconciles(self):
+        """(TP+TN)/n doit égaler accuracy — pas d'agrégat qui ne recolle pas."""
+        blue = BlueAgent("iso_math")
+        red = RedAgent("iso_math", seed=5)
+        report = build_report("iso_math", red.run_campaign(blue))
+        m = report.matrix
+        assert m.total == m.true_positives + m.false_negatives + m.true_negatives + m.false_positives
+        assert abs(m.accuracy - (m.true_positives + m.true_negatives) / m.total) < 1e-12
+
+
 class TestHonestBaseline:
     """
     Ces tests NE sont PAS xfail : ils mesurent et publient la vérité.

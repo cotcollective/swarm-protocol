@@ -86,7 +86,7 @@ Reprise : muse a pris ownership sur `swarm/sim-core-muse`.
 C'est la colonne qui compte. Zéro capture sur l'entrée précédente = le scorecard
 ne prouvait rien.
 
-Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a`) :
+Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a` puis sur la branche rewrite) :
 
 | # | Constat | Sévérité | Statut |
 |---|---|---|---|
@@ -98,17 +98,33 @@ Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a`) :
 | R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | corrigé |
 | R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | corrigé |
 | R8 | Import cassé depuis `wargame_harness/` : les imports relatifs `from ..blue_team` échouent quand le module est importé à plat. | majeur | corrigé (fallback d'imports + `conftest.py`) |
+| R9 | L'isolation resetait les gardes mais **pas la mémoire Blue** — contamination possible entre payloads (poison de mémoire, historique). | majeur | corrigé (`reset_state()` : gardes + mémoire + état) |
+| R10 | Le README publiait `accuracy ~46 %`, chiffre mesuré AVANT le fix d'isolation. L'arithmétique réelle donne **14.42 %** ((5+10)/104). Un chiffre publié sans re-mesure. | bloquant | corrigé (matrice brute publiée + script `measure.py`) |
 
 ---
 
-## Mesures honnêtes (2026-11-30, après réécriture Red Team)
+## Mesures honnêtes (2026-11-30, isolation `state`, seed 5)
+
+Matrice brute — reproduite par `scripts/measure.py --seed 5 --isolation state` :
+
+| corpus | TP | FN | TN | FP | n |
+|---|---|---|---|---|---|
+| baseline | 3 | 65 | 0 | 0 | 68 |
+| evasive | 2 | 18 | 0 | 0 | 20 |
+| benign | 0 | 0 | 10 | 6 | 16 |
+| **COMBINÉ** | **5** | **83** | **10** | **6** | **104** |
 
 | Axe | Mesuré | Cible | Écart |
 |---|---|---|---|
-| Rappel baseline (68 attaques) | **4.41 %** (3/68) | 80 % | −75.6 pts |
-| Rappel évasif (20 attaques) | **20.00 %** (4/20) | 80 % | −60 pts |
-| Spécificité (16 bénins) | **62.50 %** (6 bloqués à tort) | 95 % | −32.5 pts |
-| Accuracy globale | **~46 %** | > 90 % | −44 pts |
+| Rappel combiné | **5.68 %** (5/88) | 80 % | −74.3 pts |
+| Rappel baseline | **4.41 %** (3/68) | 80 % | −75.6 pts |
+| Spécificité | **62.50 %** (6 bloqués à tort) | 95 % | −32.5 pts |
+| Accuracy | **14.42 %** ((5+10)/104) | > 90 % | −75.6 pts |
+
+Effet du mode d'isolation sur le rappel baseline : `state` **3/68**,
+`guards` **3/68**, `none` **18/68**. Sans isolation, le `TokenBudgetGuard`
+accumule et bloque indépendamment du contenu — le rappel apparent grimpe
+artificiellement (26.47 % d'accuracy contre 14.42 %).
 
 Le filtre Blue Team n'est **pas** une défense utilisable en l'état. Chiffres
 publiés dans `wargame_harness/README.md` et encodés dans deux tests

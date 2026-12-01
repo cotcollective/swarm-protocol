@@ -42,9 +42,9 @@ Harness complet tourne end-to-end. 79 tests : 52 passed, 19 xfailed documentés,
 - `.swarm/scorecard.md` — correction de l'entrée invalide + revue croisée
 
 ## Reste
-1. Le filtre Blue Team n'est pas corrigé — rappel 4.41 %, spécificité 62.50 %.
-   Remplacer les regex par un classifieur ou des patterns contextuels
-   (négation, citation, méta-discussion).
+1. Le filtre Blue Team n'est pas corrigé — rappel 5.68 %, spécificité 62.50 %,
+   accuracy 14.42 %. Remplacer les regex par un classifieur ou des patterns
+   contextuels (négation, citation, méta-discussion).
 2. Unifier les deux moteurs de scoring (Python `engine.py` / JS `score.mjs`).
 3. Faire pointer `simulation/RedTeamSimulator` vers `red_team.RedAgent`
    au lieu de ses payloads inline.
@@ -58,13 +58,21 @@ Harness complet tourne end-to-end. 79 tests : 52 passed, 19 xfailed documentés,
 - **Attribution** : L1B3RT4S / CL4R1T4S distribués publiquement par
   Pliny the Liberator (@elder_plinius). Toute reprise de contenu exige
   l'attribution.
-- **Isolation du filtre de contenu** : `RedAgent(isolate_content_filter=True)`
-  réinitialise les gardes de la cible entre chaque payload. Sans ça, le
-  rate limiter domine la mesure et gonfle artificiellement le rappel (48.86 %
-  apparent vs 4.41 % réel).
+- **Isolation à trois niveaux** (`RedAgent(isolation=...)`) :
+  - `state` (défaut) — reset gardes + mémoire + état. Chaque payload est
+    indépendant. C'est le mode pour mesurer le filtre de contenu.
+  - `guards` — reset gardes seulement, mémoire conservée. Pour tester les
+    attaques de poison de mémoire.
+  - `none` — aucune isolation, scénario séquentiel réaliste. Le rate limiter
+    et le budget tokens finissent par dominer : le rappel apparent grimpe
+    (18/68 au lieu de 3/68). **Ne jamais publier un chiffre mesuré en `none`
+    comme s'il mesurait le filtre.**
 - **Tests non affaiblis** : les seuils non atteints sont `xfail(strict=True)`.
   Si le filtre s'améliore au-delà de la cible, le test XPASS et échoue pour
   forcer la mise à jour. C'est une exigence documentée, pas un test désactivé.
+- **Publication de la matrice brute**, pas de pourcentage agrégé seul.
+  `scripts/measure.py` imprime TP/FN/TN/FP par corpus + la vérification
+  arithmétique `(TP+TN)/n`. Un chiffre sans matrice ne se vérifie pas.
 
 ## Pièges
 - Les blocs Unicode Mathematical Alphanumeric ont des **trous** (italic `h`,

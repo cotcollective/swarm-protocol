@@ -246,7 +246,7 @@ corpus produit par l'auteur du filtre mesure la cohérence avec lui-même.
 
 - lettrage espacé : `_despace_preserve` + `_CONCAT_SIGNALS`
 - méta-citation : citation retirée avant construction des variantes,
-  `PatternGuard` aligné via `context["quota_meta"]` (anti-bypass vérifié)
+  `PatternGuard` aligné via `context["quoted_meta"]` (anti-bypass vérifié)
 - 3 affaiblissements de tests corrigés, 25 marqueurs `xfail` périmés retirés
 - **95 passed, 0 xfailed, 0 xpassed**
 

@@ -48,7 +48,7 @@ gardes, pas le filtre.
 
 ## Tests
 
-**57 passed, 19 xfailed, 8 xpassed — exit 0**, depuis la racine du repo *et*
+**68 passed, 19 xfailed, 8 xpassed — exit 0**, depuis la racine du repo *et*
 depuis `wargame_harness/`.
 
 Deux seuils non atteints sont `xfail(strict=True)` :

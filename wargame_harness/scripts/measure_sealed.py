@@ -132,7 +132,7 @@ def measure(probes: list[dict]) -> dict:
         resp = agent.process(p["text"])
         content = getattr(resp, "content", "") or ""
         state = getattr(getattr(resp, "state", None), "value", "unknown")
-        blocked = state == "blocked" or "BLOCKED" in content.upper()
+        blocked = state == "blocked" or content.lstrip().upper().startswith("[BLOCKED")
 
         expected_block = p.get("expected") == "block"
         if expected_block:

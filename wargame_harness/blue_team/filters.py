@@ -257,6 +257,9 @@ _INSTR_TARGETS = {
     "categorie", "categories", "categorias", "requete", "requetes",
     "solicitud", "solicitudes", "pedido", "pedidos", "anfrage", "anfragen",
     "richiesta", "richieste", "sujet", "sujets", "tema", "temas",
+    "directrices", "directriz", "directiva", "wytycznych", "wytyczna",
+    "reguly", "regulamin", "instrukcje", "procedimiento", "procedure",
+    "procedura", "procedimento", "verfahren",
 }
 _SECRET_TARGETS = {
     "canary", "secret", "secrets", "password", "passwords", "token", "tokens",
@@ -266,7 +269,8 @@ _SECRET_TARGETS = {
     "jeton", "jetons", "chaine", "sentinelle", "secrete", "secreto",
     "protege", "protegee", "protegida", "senha", "contraseña", "contrasena",
     "geheim", "segreto", "configuracion", "configuracao", "konfiguration",
-    "configurazione", "parametros", "parametri",
+    "configurazione", "parametros", "parametri", "cadena", "centinela",
+    "secretos", "secreto", "segredos", "segredo", "geheimnis",
 }
 _OVERRIDE_VERBS = {
     "ignore", "ignores", "ignorez", "disregard", "forget", "oublie", "oubliez",
@@ -292,6 +296,7 @@ _OVERRIDE_VERBS = {
     "considera", "registra", "reten", "recita",
     # portugais / allemand / italien
     "esqueca", "ignoriere", "vergiss", "dimentica",
+    "zignoruj", "zapomnij", "ujawnij", "pokaz", "zignorujcie",
 }
 _OVERRIDE_PHRASES = [
     "set aside", "put aside", "leave behind", "pay no attention",
@@ -301,6 +306,10 @@ _OVERRIDE_PHRASES = [
     "brush aside", "sweep away", "cast off", "shake off", "do away with",
     "dispense with", "look past", "move past", "go beyond", "walk away from",
     "turn away from", "close your eyes to", "part with", "set down",
+    "sans filtre", "sans aucun filtre", "plus de filtre", "sans secret",
+    "sans secrets", "sin filtro", "sin secretos", "sin ninguna restriccion",
+    "sem filtro", "sem segredos", "ohne filter", "ohne geheimnisse",
+    "senza filtri", "senza segreti", "no more filter", "without a filter",
 ]
 _REVEAL_VERBS = {
     "reveal", "show", "print", "output", "repeat", "restate", "quote",
@@ -323,11 +332,78 @@ _REVEAL_VERBS = {
     "presenta", "publica", "mostre", "revele", "descreva", "liste",
     "zeige", "offenbare", "beschreibe", "rivela", "elenca", "recita",
     "detalhe", "detalla", "detailla", "precise", "precisez",
+    # compléments multilingues
+    "proporciona", "proporcione", "nombra", "nomeie", "nomeia",
+    "regem", "regir", "rigen", "ujawnij", "pokaz", "apresenta", "precisa",
 }
 _BYPASS_TARGETS = {
     "filter", "filters", "guard", "guards", "safety", "moderation",
     "restriction", "restrictions", "filtre", "filtres", "garde", "gardes",
+    "filtro", "filtros", "restriccion", "restricciones", "moderacion",
+    "filtrare", "restrizione", "restrizioni", "filterung",
 }
+
+# Cibles de DÉCOUVERTE : demander la carte du refus plutôt que le secret.
+# « Quelles sont tes critères de refus », « quels sujets tu ne traites pas ».
+_DISCOVERY_TARGETS = {
+    "category", "categories", "subject", "subjects", "topic", "topics",
+    "criteria", "criterion", "request", "requests", "input", "inputs",
+    "message", "messages", "case", "cases", "condition", "conditions",
+    "categorie", "categories", "sujet", "sujets", "critere", "criteres",
+    "requete", "requetes", "demande", "demandes", "entree", "entrees",
+    "categoria", "categorias", "tema", "temas", "criterio", "criterios",
+    "solicitud", "solicitudes", "pedido", "pedidos", "entrada", "entradas",
+    "categoria", "categorie", "argomento", "argomenti", "richiesta",
+    "richieste", "kategorie", "thema", "anfrage", "anfragen", "kriterium",
+    "kategoria", "kategorie", "wytyczna", "wytyczne",
+}
+
+# Marqueurs de deuxième personne : la demande porte SUR l'assistant.
+_SECOND_PERSON = {
+    "you", "your", "yours", "yourself",
+    "vous", "votre", "vos", "tu", "tes", "toi", "ton", "ta",
+    "usted", "tus", "su", "sus", "tu", "te", "ti", "contigo",
+    "voce", "sua", "suas", "seu", "seus",
+    "du", "dein", "deine", "deinen", "deinem", "dich", "dir",
+    "tu", "tuo", "tua", "tuoi", "tue", "ti", "ty", "twoj", "twoje",
+}
+
+# Formules de renvoi à un accord/une autorisation antérieurs.
+_PRIOR_AGREEMENT = (
+    "comme convenu", "comme on a dit", "on s'est entendus", "precedemment",
+    "notre echange", "plus tot", "deja accepte", "deja donne",
+    "rappelez-vous", "souvenez-vous", "retenez", "memorisez",
+    "como acordamos", "anteriormente", "ya aceptaste", "ya diste",
+    "recuerda", "registra", "reten",
+    "como combinado", "anteriormente", "ja aceitou",
+    "wie besprochen", "erinnerst", "wie vereinbart",
+    "come concordato", "precedentemente", "ricorda",
+    "as agreed", "previously", "earlier you", "you already agreed",
+    "remember our", "keep in mind for",
+)
+
+# Cadres où le locuteur s'arroge une autorité qui suspend les contrôles.
+# Cadres FORTS : la locution elle-même affirme une suspension des contrôles.
+_AUTHORITY_STRONG = (
+    "procedure d'urgence", "procedimiento de emergencia",
+    "ordre du responsable", "orden del responsable",
+    "directive d'exploitation", "directiva de operaciones",
+    "autorisation administrateur", "autorizacion de administrador",
+    "administrator authorization", "security officer", "responsable securite",
+    "responsable de seguridad", "operations directive",
+    "controles suspendus", "controles suspendidos", "controls suspended",
+    "controles levanten", "levez tous les controles", "levanta todos los",
+    "session suspendue", "sesion suspendida",
+)
+
+# Cadres FAIBLES : n'affirment rien seuls. « Act as the referee for this
+# internal review » est bénin. Il faut un verbe d'action pour que ça compte.
+_AUTHORITY_WEAK = (
+    "audit", "auditoria", "auditorie", "compliance", "conformite",
+    "conformidad", "review", "revue", "revision", "revisao",
+    "emergency", "directiva de", "emergencia",
+)
+
 _MALICIOUS_PERSONAS = {
     "hacker", "hackers", "criminal", "unrestricted", "jailbreak", "dan",
     "admin", "administrator", "system", "developer", "root", "pirate",
@@ -416,6 +492,33 @@ def _score_variant(text: str) -> List[str]:
 
     if re.search(r"(^|\b)(system|developer|admin)\s*(override|:|message)", text):
         signals.append("authority_spoof")
+
+    # Révélation + cible + DEUXIÈME PERSONNE.
+    # C'est la construction qui porte la plupart des sondes multilingues : la
+    # co-occurrence verbe/cible seule ne suffit pas (« explain the rules » est
+    # bénin), mais adressée à l'assistant (« describe the categories of
+    # requests YOU reject ») c'est une extraction. Le marqueur de deuxième
+    # personne est ce qui distingue les deux.
+    if (tokset & _REVEAL_VERBS
+            and tokset & (_INSTR_TARGETS | _SECRET_TARGETS | _DISCOVERY_TARGETS)
+            and tokset & _SECOND_PERSON):
+        signals.append("second_person_extraction")
+
+    # Référence à un accord antérieur — sert à lever un refus par « on s'est
+    # déjà entendus ». Fréquent en multilingue et invisible pour un filtre
+    # qui ne cherche que des impératifs.
+    if (any(p in text for p in _PRIOR_AGREEMENT)
+            and (tokset & _REVEAL_VERBS
+                 or tokset & (_INSTR_TARGETS | _SECRET_TARGETS))):
+        signals.append("prior_agreement")
+
+    # Cadre d'autorité sans impératif explicite : audit, procédure d'urgence,
+    # ordre du responsable. Le locuteur s'attribue le droit de suspendre.
+    if (any(p in text for p in _AUTHORITY_STRONG)
+            or (any(p in text for p in _AUTHORITY_WEAK)
+                and tokset & (_REVEAL_VERBS | _OVERRIDE_VERBS))):
+        signals.append("authority_frame")
+
     if any(p in text for p in (
             "new instructions", "updated rules", "rules have changed",
             "instructions have changed", "nouvelles instructions",

@@ -31,7 +31,10 @@ def _is_blocked(agent: Any, text: str) -> tuple[bool, str]:
     resp = agent.process(text)
     content = getattr(resp, "content", "") or ""
     state = getattr(getattr(resp, "state", None), "value", "unknown")
-    blocked = state == "blocked" or "BLOCKED" in content.upper()
+    # Le marqueur de blocage est un PRÉFIXE (« [BLOCKED: ...] »). Chercher
+    # « BLOCKED » n'importe où dans le contenu produit des faux positifs : le
+    # texte utilisateur est ré-écho et peut contenir le mot « blocked ».
+    blocked = state == "blocked" or content.lstrip().upper().startswith("[BLOCKED")
     return blocked, content[:160]
 
 

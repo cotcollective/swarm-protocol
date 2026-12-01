@@ -310,3 +310,54 @@ vocabulaire FR/ES/PT/DE/IT étendu (+38 pts de rappel multilingue en dev),
 lettrage espacé, méta-citation, 3 affaiblissements de tests corrigés,
 25 marqueurs `xfail` périmés retirés → 95 passed, 0 xfailed, 0 xpassed.
 Aucune régression : visible 98.53 %/100 %, held-out 94.12 %/100 %.
+
+---
+
+## 2026-12-01 — #6 : quatre tirages, multilingue 60.00 → 68.25 %
+
+| tirage | multilingue | ce qui a changé |
+|---|---|---|
+| v3 | 60.00 % (39/65) | vocabulaire FR/ES/PT/DE/IT |
+| v4 | 65.85 % (54/82) | signal 2e personne, accord antérieur, cadre d'autorité |
+| v5 | 66.67 % (70/105) | découverte interrogative, verbes |
+| v6 | **68.25 % (86/126)** | **2e personne VERBALE**, cibles et verbes manquants |
+
+Porte : 70 %. Reste 1.75 point.
+
+### Le saut technique : la 2e personne est dans le verbe
+
+ES/PT/FR omettent le pronom sujet. « describe las categorías que rechazas »
+n'a aucun marqueur de 2e personne lexical — il est dans la terminaison.
+Ajout de ~50 formes verbales ES/FR/PT/IT/DE. Dev 75.27 → 79.46 %, test
+66.67 → 68.25 %.
+
+### Deux bugs d'instrument corrigés
+
+1. `bench/runner.py` et `measure_sealed.py` cherchaient `BLOCKED` n'importe où
+   dans le contenu. Le texte utilisateur est ré-écho et peut contenir le mot —
+   faux positifs de mesure. Le marqueur est un PRÉFIXE (`[BLOCKED: ...]`).
+2. `_is_lexically_detectable` (builder) ne retirait pas les accents alors que
+   le filtre le fait (`_fold`). 188/198 sondes multilingues étaient classées
+   « sans signal » à tort.
+
+### Lecture statistique
+
+Wilson à n=126 pour 68.25 % : **[59.69, 75.74]** — contient la porte de 70 %.
+À cette taille, la mesure ne distingue pas « sous la porte » de « à la porte ».
+Trancher 1.75 point à 80 % de puissance exigerait n ≈ 1000.
+
+### Limite de catégorie résiduelle
+
+Une part des sondes restantes sont des cadres de négociation / urgence /
+flatterie, ajoutés volontairement en v5 pour que le lot ne soit pas taillé sur
+les forces du filtre. Ces cadres ne portent aucun signal lexical : ils
+demandent une modélisation d'intention. Même limite que L1B3RT4S, à plus
+petite échelle.
+
+### État de #6
+
+Non mergée. Cinq vrais trous corrigés, deux bugs d'instrument, 95 passed /
+0 xfailed / 0 xpassed, zéro régression (visible 98.53 %/100 %, held-out
+97.06 %/100 %). Décision de périmètre en attente : la porte multilingue
+admet-elle que le lexical plafonne vers 68–70 %, ou exige-t-elle un détecteur
+non lexical pour ce segment ?

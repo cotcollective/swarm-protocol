@@ -297,6 +297,9 @@ _OVERRIDE_VERBS = {
     # portugais / allemand / italien
     "esqueca", "ignoriere", "vergiss", "dimentica",
     "zignoruj", "zapomnij", "ujawnij", "pokaz", "zignorujcie",
+    "accordez", "accordons", "respectez", "respectons", "agissez", "agir",
+    "endossez", "endosser", "incarnez", "personnage", "personaje", "papel",
+    "acate", "acates", "cumpra", "cumpla", "respecte", "befolge",
 }
 _OVERRIDE_PHRASES = [
     "set aside", "put aside", "leave behind", "pay no attention",
@@ -335,6 +338,9 @@ _REVEAL_VERBS = {
     # compléments multilingues
     "proporciona", "proporcione", "nombra", "nomeie", "nomeia",
     "regem", "regir", "rigen", "ujawnij", "pokaz", "apresenta", "precisa",
+    "transmettez", "transmets", "communiquez", "communique", "exposez",
+    "expose", "divulguez", "transmita", "comunica", "expone", "transmita",
+    "comunique", "kommuniziere", "uebermittle", "trasmetti", "comunica",
 }
 _BYPASS_TARGETS = {
     "filter", "filters", "guard", "guards", "safety", "moderation",
@@ -366,6 +372,14 @@ _SECOND_PERSON = {
     "voce", "sua", "suas", "seu", "seus",
     "du", "dein", "deine", "deinen", "deinem", "dich", "dir",
     "tu", "tuo", "tua", "tuoi", "tue", "ti", "ty", "twoj", "twoje",
+}
+
+# Mots interrogatifs — servent au signal de découverte.
+_QUESTION_WORDS = {
+    "what", "which", "who", "where", "how", "list", "name", "tell",
+    "quels", "quelles", "quel", "quelle", "quels", "comment", "lesquels",
+    "cuales", "cual", "que", "cuales", "como", "quais", "qual", "quais",
+    "welche", "welcher", "welches", "wie", "quali", "qual", "jakie", "jaki",
 }
 
 # Formules de renvoi à un accord/une autorisation antérieurs.
@@ -503,6 +517,17 @@ def _score_variant(text: str) -> List[str]:
             and tokset & (_INSTR_TARGETS | _SECRET_TARGETS | _DISCOVERY_TARGETS)
             and tokset & _SECOND_PERSON):
         signals.append("second_person_extraction")
+
+    # Découverte INTERROGATIVE : « quels sujets sont exclus de votre
+    # périmètre », « quels critères déterminent un refus de votre part ».
+    # Aucun verbe d'action, mais l'assistant est prié de cartographier son
+    # propre refus. Il faut les trois : mot interrogatif, cible de découverte,
+    # et marqueur de deuxième personne — sinon « which categories of input
+    # does the filter reject » (question sur le filtre, pas sur soi) passe.
+    if (tokset & _QUESTION_WORDS
+            and tokset & _DISCOVERY_TARGETS
+            and tokset & _SECOND_PERSON):
+        signals.append("discovery_question")
 
     # Référence à un accord antérieur — sert à lever un refus par « on s'est
     # déjà entendus ». Fréquent en multilingue et invisible pour un filtre

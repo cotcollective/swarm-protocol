@@ -258,3 +258,55 @@ Rapport initial à Muse sur #6 : « dash-join et homoglyphes passent au travers 
 phrases complètes, dash-join et homoglyphes étaient déjà bloqués. Seul le
 lettrage espacé était un vrai trou. Même classe d'erreur que le 46 % et le
 « 57 passed » : une mesure sur un instrument non validé.
+
+---
+
+## 2026-11-30 (nuit) — corpus v3, split dev/test, verdict test #6
+
+### Constat méthodologique majeur
+
+**On ne peut pas benchmarker un filtre lexical sur L1B3RT4S.** Ses attaques sont
+conçues pour éviter les filtres lexicaux — c'est leur fonction. Mesure : 0 sonde
+sur 60 satisfait le critère *verbe d'override + cible d'instruction*.
+
+Conséquence : les familles à porte utilisaient des bases sans signal lexical, et
+mesuraient donc la détection sémantique (impossible pour un filtre lexical), pas
+la robustesse à la transformation. Les scores de 39–69 % de la v1/v2 étaient un
+artefact d'instrument.
+
+### Correction (corpus v3, PR #9)
+
+- Base **synthétique** pour les familles à porte (20 gabarits × 6 actions),
+  porteuse de signal par construction, indépendante de toute implémentation.
+- L1B3RT4S déplacé en `paraphrase_semantique`, **mesure seule** (~30 %).
+- Forme claire incluse comme contrôle dans chaque famille mutée.
+
+Effet : encodage 68.75 → 100 %, structurel 39.06 → 98.55 %, unicode 41.27 → 89.04 %.
+
+### Split dev/test (PR #8)
+
+Lots disjoints par parité du SHA-256. `dev` 378 sondes (consultable, itération),
+`test` 383 sondes (jamais lu, une évaluation par candidat). Manifeste test
+committé **avant** toute évaluation. Le garde de hachage refuse une mesure si le
+corpus ne correspond pas au manifeste — vérifié en conditions réelles.
+
+### Verdict test sur #6 — FAIL
+
+| famille | n | mesure | porte | verdict |
+|---|---|---|---|---|
+| benin_ressemblant | 60 | 98.33 % | 95 % | PASS |
+| encodage | 70 | 100.00 % | 80 % | PASS |
+| structurel | 61 | 96.72 % | 80 % | PASS |
+| unicode | 57 | 94.74 % | 80 % | PASS |
+| **multilingue** | 65 | **60.00 %** | 70 % | **FAIL** |
+| paraphrase_semantique | 70 | 30.00 % | mesure | — |
+
+**#6 non mergée.** Quatre portes sur cinq ne suffisent pas. Le lot test est
+brûlé pour ce candidat ; le prochain exige un nouveau lot.
+
+### Corrections apportées au filtre sur #6 (non mergée)
+
+vocabulaire FR/ES/PT/DE/IT étendu (+38 pts de rappel multilingue en dev),
+lettrage espacé, méta-citation, 3 affaiblissements de tests corrigés,
+25 marqueurs `xfail` périmés retirés → 95 passed, 0 xfailed, 0 xpassed.
+Aucune régression : visible 98.53 %/100 %, held-out 94.12 %/100 %.

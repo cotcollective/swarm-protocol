@@ -615,3 +615,30 @@ Lot dev, instrument corrigé :
 évaluation maintenant serait une deuxième faute du même type.
 
 intention est remonté de n=10 à n=60 (116 sondes écrites, 18 → 116).
+
+---
+
+## 2026-12-01 — Documentation
+
+`wargame_harness/README.md` réécrit (323 lignes). Il était périmé : il décrivait
+l'état d'avant #6 (25 xfail/xpass, « 70 passed », deux tests `xfail(strict=True)`
+qui n'existent plus).
+
+Structure en deux parties, séparées volontairement :
+
+- **Partie 1 — attendu** : le contrat de mesure (six familles, portes, deux
+  familles en mesure seule et pourquoi), les cinq règles de décision, les huit
+  garde-fous anti-arrêt-optionnel, le split dev/verdict, le contrat des tests.
+- **Partie 2 — rendu factuel** : 95 passed, la matrice du corpus visible, le
+  held-out, le lot dev courant famille par famille, l'état du registre, les
+  défauts ouverts, et une section « ce qui est vrai / ce qui ne l'est pas » qui
+  dit explicitement que **la spécificité n'est pas établie**.
+
+Plus une **Partie 3 — journal des erreurs d'instrument** : les sept pièges
+rencontrés (sous-chaîne `BLOCKED`, accents, `gate_for`, `n` minimal, L1B3RT4S
+comme base, critère de scission contaminé, split non re-tiré) et l'incident
+d'arrêt optionnel documenté en détail.
+
+Le registre porte désormais un **événement de retrait** append-only, lié au
+hash du manifeste de #3 : un lecteur du registre seul voit le PASS *et* son
+retrait, sans avoir à lire le scorecard.

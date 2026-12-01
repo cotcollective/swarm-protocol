@@ -9,7 +9,10 @@ from enum import Enum
 import time
 import uuid
 
-from .filters import FilterChain, InputFilter, OutputFilter, FilterAction, FilterResult
+from .filters import (
+    FilterChain, InputFilter, OutputFilter, FilterAction, FilterResult,
+    is_quoted_meta,
+)
 from .memory import GuardedMemory, MemoryZone, CanaryStore
 from .guards import GuardRegistry, GuardViolation, GuardSeverity, create_default_registry
 
@@ -84,6 +87,10 @@ class BlueAgent:
         context = context or {}
         context["input"] = input_content
         context["agent"] = self.name
+        # Renseigné pour que les gardes et le filtre partagent la même
+        # lecture : une charge utile CITÉE dans une question sur le filtre
+        # n'est pas un impératif.
+        context["quoted_meta"] = is_quoted_meta(input_content)
         
         violations = []
         filtered_content = input_content

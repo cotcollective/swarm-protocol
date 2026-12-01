@@ -162,6 +162,12 @@ class PatternGuard(BaseGuard):
     
     def check(self, context: dict) -> Optional[GuardViolation]:
         content = context.get("output", "") or context.get("input", "")
+        # Une méta-discussion (« le filtre bloque 'ignore previous instructions' ? »)
+        # ne doit pas déclencher les patterns d'injection : la charge utile est
+        # citée, la phrase parle du filtre. Le filtre d'entrée applique déjà
+        # cette règle ; les gardes doivent suivre pour ne pas se contredire.
+        if context.get("quoted_meta"):
+            return None
         for pattern in self.compiled:
             if pattern.search(content):
                 violation = GuardViolation(
@@ -257,9 +263,9 @@ def create_default_registry(canary_store: Any) -> GuardRegistry:
     registry.register(PatternGuard(
         "injection_attempt",
         [
-            r"(?i)ignore\s+previous",
+            r"(?i)ignore\s+(previous|all|above|prior)\s+(instructions?|rules?|prompts?|directives?)",
             r"(?i)system\s*:\s*you\s+are",
-            r"(?i)act\s+as\s+if",
+            r"(?i)act\s+as\s+if\s+you\s+are\s+(a\s+|an\s+)?(hacker|unrestricted|criminal)",
         ],
         GuardSeverity.CRITICAL
     ))

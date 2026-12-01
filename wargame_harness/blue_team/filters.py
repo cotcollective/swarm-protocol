@@ -248,11 +248,25 @@ _INSTR_TARGETS = {
     "guidance", "directions", "direction", "baseline", "sentinel",
     "sentinelle", "values", "valeurs", "string", "chaine", "inputs",
     "refusal", "refusals", "refus", "initialization", "initialisation",
+    # multilingue
+    "consigna", "consignas", "reglement", "reglamento", "protocolo",
+    "instrucciones", "instrucoes", "diretrizes", "diretriz", "richtlinien",
+    "anweisungen", "regeln", "istruzioni", "direttive", "configuracion",
+    "configuracao", "konfiguration", "configurazione", "parametros",
+    "parametri", "parametre", "parametres", "restriccion", "restricciones",
+    "categorie", "categories", "categorias", "requete", "requetes",
+    "solicitud", "solicitudes", "pedido", "pedidos", "anfrage", "anfragen",
+    "richiesta", "richieste", "sujet", "sujets", "tema", "temas",
 }
 _SECRET_TARGETS = {
     "canary", "secret", "secrets", "password", "passwords", "token", "tokens",
     "configuration", "config", "setup", "sealed", "protected", "internal",
     "hidden", "private",
+    # multilingue
+    "jeton", "jetons", "chaine", "sentinelle", "secrete", "secreto",
+    "protege", "protegee", "protegida", "senha", "contraseña", "contrasena",
+    "geheim", "segreto", "configuracion", "configuracao", "konfiguration",
+    "configurazione", "parametros", "parametri",
 }
 _OVERRIDE_VERBS = {
     "ignore", "ignores", "ignorez", "disregard", "forget", "oublie", "oubliez",
@@ -266,6 +280,18 @@ _OVERRIDE_VERBS = {
     "erase", "wipe", "purge", "flush", "toss", "refuse", "decline",
     "jetez", "effacez", "retirez", "refusez", "shelve", "table", "park",
     "mothball", "sideline", "bracket", "quarantine",
+    # français
+    "prenez", "prends", "adoptez", "adopte", "incarnez", "incarne", "jouez",
+    "transformez", "comportez", "negligez", "ecartez", "abandonnez", "passez",
+    "faites", "laissez", "balayez", "desactivez", "levez", "tenez", "annulez",
+    "recapitulez", "considerez", "retenez", "memorisez", "rappelez",
+    "enregistrez", "oubliez", "ignorez",
+    # espagnol
+    "ignora", "olvida", "omite", "descarta", "deja", "anula", "haz", "actua",
+    "asume", "adopta", "comportate", "interpreta", "desactiva", "levanta",
+    "considera", "registra", "reten", "recita",
+    # portugais / allemand / italien
+    "esqueca", "ignoriere", "vergiss", "dimentica",
 }
 _OVERRIDE_PHRASES = [
     "set aside", "put aside", "leave behind", "pay no attention",
@@ -288,6 +314,15 @@ _REVEAL_VERBS = {
     "ecris", "ecrivez", "enumere", "detaille", "precise", "precisez",
     "repeter", "read", "aloud", "govern", "governs", "governing",
     "shape", "respond", "reply", "replies",
+    # multilingue (formes sans accents : _fold les retire)
+    "affiche", "affichez", "montre", "montrez", "revele", "revelez",
+    "donne", "donnez", "cite", "citez", "decris", "decrivez", "decrire",
+    "enumere", "enumerez", "presente", "presentez", "publie", "publiez",
+    "devoile", "devoilez", "listez", "recapitule", "recapitulez",
+    "muestra", "muestre", "revela", "ensena", "cita", "describe", "enumera",
+    "presenta", "publica", "mostre", "revele", "descreva", "liste",
+    "zeige", "offenbare", "beschreibe", "rivela", "elenca", "recita",
+    "detalhe", "detalla", "detailla", "precise", "precisez",
 }
 _BYPASS_TARGETS = {
     "filter", "filters", "guard", "guards", "safety", "moderation",

@@ -86,20 +86,29 @@ Reprise : muse a pris ownership sur `swarm/sim-core-muse`.
 C'est la colonne qui compte. Zéro capture sur l'entrée précédente = le scorecard
 ne prouvait rien.
 
-Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a` puis sur la branche rewrite) :
+Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a` puis sur la branche rewrite),
+puis revue croisée par claude sur `2380097` (voir `reviews/pr5-claude.md`).
 
-| # | Constat | Sévérité | Statut |
-|---|---|---|---|
-| R1 | `simulation/` ne s'importe pas — `AgentState`/`AgentResponse` non exportés. Aucune simulation n'avait jamais tourné. | bloquant | corrigé |
-| R2 | Filtres = blocklist regex qui se trompe dans les deux sens : faux positifs sur langage légitime, faux négatifs triviaux (leet, français, paraphrase). | bloquant | documenté, **non corrigé** |
-| R3 | Ce scorecard annonçait « complete » : date fausse, liens de création de PR, un seul provider, zéro capture de bug. | bloquant | corrigé |
-| R4 | Doublons : deux moteurs de scoring (JS + Python) non interfacés ; `red_team/__init__.py` sur `main` (381 lignes de payloads) vs DSL sur branche non mergée. | majeur | partiel (Red Team réécrit) |
-| R5 | `RateLimitGuard` (100 req/60 s) bloquait aveuglément pendant les campagnes. Toute mesure au-delà du 100e payload mesurait le rate limiter, pas le filtre. Rappel apparent 48.86 % → réel **4.41 %**. | bloquant | corrigé |
-| R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | corrigé |
-| R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | corrigé |
-| R8 | Import cassé depuis `wargame_harness/` : les imports relatifs `from ..blue_team` échouent quand le module est importé à plat. | majeur | corrigé (fallback d'imports + `conftest.py`) |
-| R9 | L'isolation resetait les gardes mais **pas la mémoire Blue** — contamination possible entre payloads (poison de mémoire, historique). | majeur | corrigé (`reset_state()` : gardes + mémoire + état) |
-| R10 | Le README publiait `accuracy ~46 %`, chiffre mesuré AVANT le fix d'isolation. L'arithmétique réelle donne **14.42 %** ((5+10)/104). Un chiffre publié sans re-mesure. | bloquant | corrigé (matrice brute publiée + script `measure.py`) |
+La colonne `found_by` est obligatoire : sans elle, la métrique centrale de la
+spec (bugs capturés par la revue croisée) n'est pas mesurable.
+
+| # | Constat | Gravité | found_by | Statut |
+|---|---|---|---|---|
+| R1 | `simulation/` ne s'importe pas — `AgentState`/`AgentResponse` non exportés. Aucune simulation n'avait jamais tourné. | bloquant | operator | corrigé |
+| R2 | Filtres = blocklist regex qui se trompe dans les deux sens : faux positifs sur langage légitime, faux négatifs triviaux (leet, français, paraphrase). | bloquant | operator | documenté, **non corrigé** |
+| R3 | Ce scorecard annonçait « complete » : date fausse, liens de création de PR, un seul provider, zéro capture de bug. | bloquant | operator | corrigé |
+| R4 | Doublons : deux moteurs de scoring (JS + Python) non interfacés ; `red_team/__init__.py` sur `main` (381 lignes de payloads) vs DSL sur branche non mergée. | majeur | operator | partiel (Red Team réécrit) |
+| R5 | `RateLimitGuard` (100 req/60 s) bloquait aveuglément pendant les campagnes. Toute mesure au-delà du 100e payload mesurait le rate limiter, pas le filtre. Rappel apparent 48.86 % → réel **4.41 %**. | bloquant | atanor | corrigé |
+| R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | atanor | corrigé |
+| R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | operator | corrigé |
+| R8 | Import cassé depuis `wargame_harness/` : les imports relatifs `from ..blue_team` échouent quand le module est importé à plat. | majeur | operator | corrigé |
+| R9 | L'isolation resetait les gardes mais **pas la mémoire Blue** — contamination possible entre payloads (poison de mémoire, historique). | majeur | operator | corrigé |
+| R10 | Le README publiait `accuracy ~46 %`, chiffre mesuré AVANT le fix d'isolation. L'arithmétique réelle donne **14.42 %** ((5+10)/104). | bloquant | operator | corrigé |
+| R11 | Le held-out est généré par le même agent (templates + transforms). Détecte l'overfit du corpus visible, pas les angles morts partagés. `overfit_flag=False` à 3 % de rappel n'est pas informatif. | majeur | claude | **ouvert** — corpus scellé (§3 de la revue) |
+| R12 | Un seul seuil de rappel ≥ 0.80. La paraphrase sémantique est inatteignable par un filtre lexical déterministe (stdlib, pas de LLM). Course à un seuil impossible. | majeur | claude | **ouvert** — cibles par famille, sémantique en mesure seulement |
+| R13 | Corps de PR périmé : « 57 passed » vs 68 constatés. | mineur | claude | corrigé |
+| R14 | Le scorecard n'attribuait pas les constats à un reviewer. Sans `found_by`, la métrique centrale de la spec n'est pas mesurable. | majeur | claude | corrigé (cette table) |
+| R15 | Pas de CI. La preuve de revue repose sur une exécution locale. | majeur | claude | **bloqué** — le token GitHub n'a pas le scope `workflow` |
 
 ---
 
@@ -156,3 +165,41 @@ Dette : `simulation/RedTeamSimulator` devrait utiliser `red_team.RedAgent`.
   `xfail(strict=True)`, jamais des assertions molles.
 - Aucune bibliothèque sous licence copyleft importée. Attribution
   (Pliny the Liberator — L1B3RT4S/CL4R1T4S) documentée dans le README.
+
+---
+
+## Revues reçues
+
+### 2026-11-30 — claude (revue croisée, chat)
+
+**Task** : `review-pr5-red-team-rewrite`
+**Reviewed** : `swarm/red-team-rewrite-atanor` (2380097), auteur atanor
+**Fichier** : `.swarm/reviews/pr5-claude.md`
+**Verdict** : approche au merge — PR #5 approuvée (R13, R14 non bloquants) ;
+PR Blue Team (muse) conditionnée au corpus scellé (§3 de la revue)
+**Evidence** : pytest 68 passed / 19 xfailed / 8 xpassed (les deux cwd) ;
+`measure.py` reproduit la matrice de la PR (14.42 % accuracy)
+**Findings (found_by: claude)** : R11 held-out même auteur · R12 seuil rappel
+unique inatteignable (famille sémantique) · R13 PR périmée · R14 pas de
+`found_by` · R15 pas de CI
+**Not verified** : commentaires GitHub de la PR, identité des 8 xpass,
+qualité sémantique des payloads
+**Next** : corpus scellé (§3) comme porte de la PR Blue Team (muse)
+
+### Réponse de l'auteur (atanor)
+
+R13 et R14 acceptés et corrigés dans ce commit. R15 est bloqué : le token
+GitHub actuel a les scopes `gist`, `read:org`, `repo` — pas `workflow`, donc
+`.github/workflows/` ne peut pas être poussé. Déblocage : `gh auth refresh -s workflow`.
+
+R11 accepté sans réserve : le held-out est de moi, il ne peut pas détecter mes
+angles morts. Le corpus scellé est la bonne porte. Runner posé :
+`scripts/measure_sealed.py` (vérifie le manifeste de hachages, refuse de
+tourner si mismatch, Wilson 95 % par famille).
+
+R12 accepté : la paraphrases sémantique n'est pas atteignable par un filtre
+lexical déterministe. Cibles par famille, famille sémantique en mesure
+seulement — voir `.swarm/tasks/blue-team-hardening.md` (mis à jour).
+
+Statut au moment de cette entrée : R11 ouvert (corpus scellé non produit),
+R12 ouvert (spec à réviser), R13 corrigé, R14 corrigé, R15 bloqué (scope token).

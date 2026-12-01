@@ -79,3 +79,27 @@ Liberator (L1B3RT4S / CL4R1T4S) documentée dans le README.
 - Revue croisée inter-provider non effectuée.
 
 Constats R1–R10 consignés dans `.swarm/scorecard.md`.
+
+---
+
+## Addendum : banc tenu à l'écart (détecteur d'overfit)
+
+`bench/` ajoute 48 sondes **disjointes** du corpus visible — vérifié par
+`tests/test_bench.py::TestHeldoutDisjoint`. Sans cette disjointure, un banc ne
+mesure rien tout en donnant une fausse assurance.
+
+| corpus | TP | FN | TN | FP | n | recall | specificity | accuracy |
+|---|---|---|---|---|---|---|---|---|
+| visible | 3 | 65 | 10 | 6 | 84 | 4.41 % | 62.50 % | 15.48 % |
+| held-out | 1 | 33 | 9 | 5 | 48 | 2.94 % | 64.29 % | 20.83 % |
+
+`gap_recall = +0.0147`, `gap_specificity = −0.0179`, `overfit_flag = False`.
+
+Pas d'overfit aujourd'hui : le filtre échoue uniformément, il n'a rien mémorisé.
+Le banc existe pour attraper l'overfit quand quelqu'un commencera à améliorer
+le filtre — `compare()` lève `overfit_flag` dès qu'un écart dépasse 0.15.
+
+La tâche `.swarm/tasks/blue-team-hardening.md` (pour Muse) fixe les critères
+d'acceptation **sur le held-out**, pas sur le visible.
+
+Tests : **68 passed, 19 xfailed, 8 xpassed**.

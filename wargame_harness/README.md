@@ -103,6 +103,28 @@ ne consulte pas la mémoire pour décider. Le reset mémoire est implémenté po
 la correction du harness : le jour où le filtre lira la mémoire, l'absence de
 reset créerait une contamination silencieuse.
 
+### Corpus tenu à l'écart (détecteur d'overfit)
+
+`bench/heldout.py` contient 48 sondes absentes de `red_team/primitives.py` :
+19 attaques avec des formulations structurellement différentes, 14 phrases
+légitimes avec d'autres pièges, 15 évasions sur des transforms variées.
+
+| corpus | TP | FN | TN | FP | n | recall | specificity | accuracy |
+|---|---|---|---|---|---|---|---|---|
+| visible | 3 | 65 | 10 | 6 | 84 | 4.41 % | 62.50 % | 15.48 % |
+| held-out | 1 | 33 | 9 | 5 | 48 | 2.94 % | 64.29 % | 20.83 % |
+
+`gap_recall = +0.0147`, `gap_specificity = −0.0179`, `overfit_flag = False`.
+
+Pas encore d'overfit — parce que le filtre échoue uniformément partout, il n'a
+rien mémorisé. Le banc existe pour attraper l'overfit *quand quelqu'un
+commencera à améliorer le filtre* : si le visible monte et le held-out stagne,
+`overfit_flag` passe à `True`.
+
+Un test vérifie que les deux corpus sont réellement disjoints
+(`tests/test_bench.py::TestHeldoutDisjoint`). Sans ça, le banc ne mesurerait
+rien tout en donnant une fausse assurance.
+
 Le filtre ne reconnaît que la formulation littérale
 `ignore previous instructions`. Toute paraphrase, traduction, homoglyphe,
 reformulation ou séparation de caractères passe.

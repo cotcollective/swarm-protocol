@@ -141,7 +141,8 @@ publiés dans `wargame_harness/README.md` et encodés dans deux tests
 | `scoring/engine.py` | fonctionnel, utilisé par `simulation/` |
 | `scoring/score.mjs` | fonctionnel, **non unifié** avec le Python |
 | `simulation/` | tourne end-to-end (12 phases), payloads inline à migrer |
-| `tests/` | 79 items : 52 passed, 19 xfailed documentés, 8 xpassed |
+| `tests/` | 96 items : 68 passed, 19 xfailed documentés, 8 xpassed |
+| `bench/` | held-out 48 sondes, détecteur d'overfit (`overfit_flag`) |
 
 Dette : `simulation/RedTeamSimulator` devrait utiliser `red_team.RedAgent`.
 

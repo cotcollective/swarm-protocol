@@ -21,6 +21,12 @@ for p in (str(_ROOT), str(_HARNESS)):
 
 from wargame_harness.blue_team import BlueAgent          # noqa: E402
 from wargame_harness.red_team import RedAgent, build_report  # noqa: E402
+from wargame_harness.bench import (                       # noqa: E402
+    compare,
+    heldout_counts,
+    run_heldout,
+    run_visible,
+)
 
 
 CORPORA = [
@@ -28,6 +34,35 @@ CORPORA = [
     ("evasive", lambda r, b: r.run_evasive(b, 2), "20 attaques transformees"),
     ("benign", lambda r, b: r.run_benign(b), "16 phrases legitimes"),
 ]
+
+
+def _print_bench(seed: int, isolation: str):
+    """Corpus visible vs held-out — le detecteur d'overfit."""
+    print()
+    print("## Corpus tenu a l'ecart (detecteur d'overfit)")
+    print()
+    print(f"sondes held-out : {heldout_counts()}")
+    print()
+    blue = BlueAgent("bench")
+    payloads = run_visible(blue)
+    held = run_heldout(blue)
+    cmp = compare(payloads, held)
+    print("| corpus | TP | FN | TN | FP | n | recall | specificity | accuracy |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for key in ("visible", "heldout"):
+        r = cmp[key]
+        print(
+            f"| {r['corpus']} | {r['TP']} | {r['FN']} | {r['TN']} | {r['FP']} | "
+            f"{r['n']} | {r['recall']:.2%} | {r['specificity']:.2%} | "
+            f"{r['accuracy']:.2%} |"
+        )
+    print()
+    print(f"gap_recall = {cmp['gap_recall']:+.4f}   "
+          f"gap_specificity = {cmp['gap_specificity']:+.4f}   "
+          f"overfit_flag = {cmp['overfit_flag']}")
+    print()
+    print("gap > 0.15 sur un axe = le filtre memorise le corpus visible "
+          "au lieu de generaliser.")
 
 
 def run(seed: int, isolation: str, verbose: bool = True):
@@ -65,6 +100,8 @@ def run(seed: int, isolation: str, verbose: bool = True):
         print()
         print(f"Verification arithmetique : (TP+TN)/n = ({tp}+{tn})/{total} = "
               f"{(tp + tn) / total:.2%}")
+
+        _print_bench(seed, isolation)
 
     return rows, (tp, fn_, tn, fp, total)
 

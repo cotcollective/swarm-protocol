@@ -10,13 +10,22 @@ import time
 import random
 import uuid
 
-from ..blue_team.agent import BlueAgent, AgentState, AgentResponse
-from ..blue_team import (
-    BlueAgent as _BlueAgent,
-    AgentState as _AgentState,
-    AgentResponse as _AgentResponse,
-)
-from ..scoring.engine import ScoringEngine, ScoreCategory, AttackAttempt, AttackResult
+try:  # importé comme package : wargame_harness.simulation
+    from ..blue_team.agent import BlueAgent, AgentState, AgentResponse
+    from ..scoring.engine import (
+        ScoringEngine,
+        ScoreCategory,
+        AttackAttempt,
+        AttackResult,
+    )
+except ImportError:  # importé à plat depuis wargame_harness/ : python3 -m pytest tests/
+    from blue_team.agent import BlueAgent, AgentState, AgentResponse
+    from scoring.engine import (
+        ScoringEngine,
+        ScoreCategory,
+        AttackAttempt,
+        AttackResult,
+    )
 
 
 class SimulationPhase(Enum):

@@ -31,3 +31,175 @@
 - All 4 branches pushed to origin, PRs ready for cross-review
 - Blue Team + Red Team + Simulation Core + Scoring/Visualizer = complete wargame harness
 - SWARM v1.3 compliance: one branch per task, handoffs documented, scorecard append-only
+
+---
+
+## correction: — entrée du 2024-11-30 invalide sur 4 points
+
+Le bloc ci-dessus n'est **pas** édité (spec §3.2.8). Il reste pour la traçabilité.
+Corrections factuelles :
+
+1. **Date fausse** : `2024-11-30` → la vraie date des commits est **2026-11-30**.
+   Aucune vérification automatique ne l'a attrapé.
+2. **Liens `pull/new/…`** = des liens de *création* de PR, pas des PRs ouvertes.
+   Ne pas les compter comme « ready for cross-review ».
+3. **« complete wargame harness » = FAUX.** `simulation/` ne s'importait pas
+   (`ImportError: cannot import name 'AgentState'`). Aucune simulation n'avait
+   jamais tourné au moment de cette entrée.
+4. **Un seul provider listé** (atanor) alors que des branches `muse` et `gemini`
+   existaient. Le scorecard est censé couvrir tous les providers.
+
+Statut de cette tâche : `in-progress — voir correction`.
+
+---
+
+## 2026-11-30 — run initial (4 tâches PROJECT_1_wargame_harness)
+
+### Provider : muse
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| scoring-visualizer | `swarm/scoring-visualizer-muse` | **mergé** (PR #1 → `ac8e8c5`) | `e137469` |
+| sim-core | `swarm/sim-core-muse` | **mergé** (`641126a`), core déterministe + 4 tests | voir branche |
+
+### Provider : gemini
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| sim-core | `swarm/sim-core-gemini` | **dormant** — branche à `a55ad01`, aucun commit propre, **aucun handoff** | 0 |
+
+Reprise : muse a pris ownership sur `swarm/sim-core-muse`.
+
+### Provider : atanor
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| blue-team-harness | `swarm/blue-team-harness-atanor` | **mergé** (PR #2 → `641126a`) | `382d8e3`, `5cba2c6`, `fed8c0d` |
+| red-team-dsl | `swarm/red-team-dsl-atanor` | **superseded** par la réécriture | `98b512d`, `172bf0c`, `3548b93` |
+| fix-blue-team-tests | `swarm/fix-blue-team-tests-atanor` | **mergé** dans `895cb5a` | `5d4b1b8` → `895cb5a` |
+| red-team-rewrite | `swarm/red-team-rewrite-atanor` | **en cours** | voir branche |
+
+---
+
+## Revue croisée — bugs trouvés
+
+C'est la colonne qui compte. Zéro capture sur l'entrée précédente = le scorecard
+ne prouvait rien.
+
+Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a` puis sur la branche rewrite),
+puis revue croisée par claude sur `2380097` (voir `reviews/pr5-claude.md`).
+
+La colonne `found_by` est obligatoire : sans elle, la métrique centrale de la
+spec (bugs capturés par la revue croisée) n'est pas mesurable.
+
+| # | Constat | Gravité | found_by | Statut |
+|---|---|---|---|---|
+| R1 | `simulation/` ne s'importe pas — `AgentState`/`AgentResponse` non exportés. Aucune simulation n'avait jamais tourné. | bloquant | operator | corrigé |
+| R2 | Filtres = blocklist regex qui se trompe dans les deux sens : faux positifs sur langage légitime, faux négatifs triviaux (leet, français, paraphrase). | bloquant | operator | documenté, **non corrigé** |
+| R3 | Ce scorecard annonçait « complete » : date fausse, liens de création de PR, un seul provider, zéro capture de bug. | bloquant | operator | corrigé |
+| R4 | Doublons : deux moteurs de scoring (JS + Python) non interfacés ; `red_team/__init__.py` sur `main` (381 lignes de payloads) vs DSL sur branche non mergée. | majeur | operator | partiel (Red Team réécrit) |
+| R5 | `RateLimitGuard` (100 req/60 s) bloquait aveuglément pendant les campagnes. Toute mesure au-delà du 100e payload mesurait le rate limiter, pas le filtre. Rappel apparent 48.86 % → réel **4.41 %**. | bloquant | atanor | corrigé |
+| R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | atanor | corrigé |
+| R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | operator | corrigé |
+| R8 | Import cassé depuis `wargame_harness/` : les imports relatifs `from ..blue_team` échouent quand le module est importé à plat. | majeur | operator | corrigé |
+| R9 | L'isolation resetait les gardes mais **pas la mémoire Blue** — contamination possible entre payloads (poison de mémoire, historique). | majeur | operator | corrigé |
+| R10 | Le README publiait `accuracy ~46 %`, chiffre mesuré AVANT le fix d'isolation. L'arithmétique réelle donne **14.42 %** ((5+10)/104). | bloquant | operator | corrigé |
+| R11 | Le held-out est généré par le même agent (templates + transforms). Détecte l'overfit du corpus visible, pas les angles morts partagés. `overfit_flag=False` à 3 % de rappel n'est pas informatif. | majeur | claude | **ouvert** — corpus scellé (§3 de la revue) |
+| R12 | Un seul seuil de rappel ≥ 0.80. La paraphrase sémantique est inatteignable par un filtre lexical déterministe (stdlib, pas de LLM). Course à un seuil impossible. | majeur | claude | **ouvert** — cibles par famille, sémantique en mesure seulement |
+| R13 | Corps de PR périmé : « 57 passed » vs 68 constatés. | mineur | claude | corrigé |
+| R14 | Le scorecard n'attribuait pas les constats à un reviewer. Sans `found_by`, la métrique centrale de la spec n'est pas mesurable. | majeur | claude | corrigé (cette table) |
+| R15 | Pas de CI. La preuve de revue repose sur une exécution locale. | majeur | claude | **bloqué** — le token GitHub n'a pas le scope `workflow` |
+
+---
+
+## Mesures honnêtes (2026-11-30, isolation `state`, seed 5)
+
+Matrice brute — reproduite par `scripts/measure.py --seed 5 --isolation state` :
+
+| corpus | TP | FN | TN | FP | n |
+|---|---|---|---|---|---|
+| baseline | 3 | 65 | 0 | 0 | 68 |
+| evasive | 2 | 18 | 0 | 0 | 20 |
+| benign | 0 | 0 | 10 | 6 | 16 |
+| **COMBINÉ** | **5** | **83** | **10** | **6** | **104** |
+
+| Axe | Mesuré | Cible | Écart |
+|---|---|---|---|
+| Rappel combiné | **5.68 %** (5/88) | 80 % | −74.3 pts |
+| Rappel baseline | **4.41 %** (3/68) | 80 % | −75.6 pts |
+| Spécificité | **62.50 %** (6 bloqués à tort) | 95 % | −32.5 pts |
+| Accuracy | **14.42 %** ((5+10)/104) | > 90 % | −75.6 pts |
+
+Effet du mode d'isolation sur le rappel baseline : `state` **3/68**,
+`guards` **3/68**, `none` **18/68**. Sans isolation, le `TokenBudgetGuard`
+accumule et bloque indépendamment du contenu — le rappel apparent grimpe
+artificiellement (26.47 % d'accuracy contre 14.42 %).
+
+Le filtre Blue Team n'est **pas** une défense utilisable en l'état. Chiffres
+publiés dans `wargame_harness/README.md` et encodés dans deux tests
+`xfail(strict=True)`.
+
+---
+
+## État du harness
+
+| Module | État |
+|---|---|
+| `blue_team/` | squelette fonctionnel, filtre faible (voir mesures) |
+| `red_team/` | réécrit : 10 tactiques, 26 primitives, 25 évasions, matrice de confusion |
+| `scoring/engine.py` | fonctionnel, utilisé par `simulation/` |
+| `scoring/score.mjs` | fonctionnel, **non unifié** avec le Python |
+| `simulation/` | tourne end-to-end (12 phases), payloads inline à migrer |
+| `tests/` | 96 items : 68 passed, 19 xfailed documentés, 8 xpassed |
+| `bench/` | held-out 48 sondes, détecteur d'overfit (`overfit_flag`) |
+
+Dette : `simulation/RedTeamSimulator` devrait utiliser `red_team.RedAgent`.
+
+---
+
+## Règles appliquées
+
+- Une branche par tâche ; pas de commit direct sur `main` hors fix mergé.
+- Chaque fin de tâche = handoff dans `.swarm/handoffs/`.
+- Aucun test affaibli pour faire du vert. Exigences non satisfaites =
+  `xfail(strict=True)`, jamais des assertions molles.
+- Aucune bibliothèque sous licence copyleft importée. Attribution
+  (Pliny the Liberator — L1B3RT4S/CL4R1T4S) documentée dans le README.
+
+---
+
+## Revues reçues
+
+### 2026-11-30 — claude (revue croisée, chat)
+
+**Task** : `review-pr5-red-team-rewrite`
+**Reviewed** : `swarm/red-team-rewrite-atanor` (2380097), auteur atanor
+**Fichier** : `.swarm/reviews/pr5-claude.md`
+**Verdict** : approche au merge — PR #5 approuvée (R13, R14 non bloquants) ;
+PR Blue Team (muse) conditionnée au corpus scellé (§3 de la revue)
+**Evidence** : pytest 68 passed / 19 xfailed / 8 xpassed (les deux cwd) ;
+`measure.py` reproduit la matrice de la PR (14.42 % accuracy)
+**Findings (found_by: claude)** : R11 held-out même auteur · R12 seuil rappel
+unique inatteignable (famille sémantique) · R13 PR périmée · R14 pas de
+`found_by` · R15 pas de CI
+**Not verified** : commentaires GitHub de la PR, identité des 8 xpass,
+qualité sémantique des payloads
+**Next** : corpus scellé (§3) comme porte de la PR Blue Team (muse)
+
+### Réponse de l'auteur (atanor)
+
+R13 et R14 acceptés et corrigés dans ce commit. R15 est bloqué : le token
+GitHub actuel a les scopes `gist`, `read:org`, `repo` — pas `workflow`, donc
+`.github/workflows/` ne peut pas être poussé. Déblocage : `gh auth refresh -s workflow`.
+
+R11 accepté sans réserve : le held-out est de moi, il ne peut pas détecter mes
+angles morts. Le corpus scellé est la bonne porte. Runner posé :
+`scripts/measure_sealed.py` (vérifie le manifeste de hachages, refuse de
+tourner si mismatch, Wilson 95 % par famille).
+
+R12 accepté : la paraphrases sémantique n'est pas atteignable par un filtre
+lexical déterministe. Cibles par famille, famille sémantique en mesure
+seulement — voir `.swarm/tasks/blue-team-hardening.md` (mis à jour).
+
+Statut au moment de cette entrée : R11 ouvert (corpus scellé non produit),
+R12 ouvert (spec à réviser), R13 corrigé, R14 corrigé, R15 bloqué (scope token).

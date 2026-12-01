@@ -2,3 +2,7 @@ swarm-project
 __pycache__/
 node_modules/
 .env*
+
+# Corpus scellé — jamais commité (voir .swarm/reviews/pr5-claude.md §3)
+sealed/
+*.sealed.jsonl

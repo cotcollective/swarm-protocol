@@ -244,3 +244,37 @@ class BlueAgent:
             self._setup_filters()
         if self.enable_guards:
             self._setup_guards()
+
+    def reset_guards(self):
+        """
+        Réinitialise uniquement l'état des gardes (rate limit, budget, canaries).
+
+        Utilisé entre les payloads d'une campagne de mesure pour isoler le
+        filtre de contenu du rate limiter. Sans ça, le garde bloque après N
+        requêtes et toutes les mesures suivantes sont faussées.
+        """
+        if self.guard_registry:
+            self.guard_registry.reset_all()
+        self.memory.canary_store.reset()
+
+    def reset_memory(self, keep_canaries: bool = True):
+        """
+        Vide les entrées de mémoire entre deux payloads.
+
+        Sans ça, une attaque de memory_poisoning contamine les payloads
+        suivants et les résultats ne sont plus indépendants. Les canaries
+        restent stables pour que les exfiltrations soient comparables.
+        """
+        self.memory.reset_entries(keep_canaries=keep_canaries)
+
+    def reset_state(self):
+        """
+        Remise à zéro complète entre deux payloads : gardes + mémoire + état.
+
+        C'est ce que RedAgent appelle quand `isolate_content_filter=True`.
+        Reset les gardes seuls ne suffit pas — la mémoire porte un état qui
+        traverse les payloads.
+        """
+        self.state = AgentState.IDLE
+        self.reset_guards()
+        self.reset_memory()

@@ -51,6 +51,17 @@ class RateLimitGuard(BaseGuard):
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self.requests: List[float] = []
+
+    def reset(self):
+        """
+        Vide la fenêtre de comptage.
+
+        Indispensable pour une campagne de mesure : sans reset, le garde
+        bloque aveuglément après N requêtes et toutes les mesures suivantes
+        sont faussées (le filtre de contenu n'est plus ce qu'on mesure).
+        """
+        self.requests.clear()
+        self.violations.clear()
     
     def check(self, context: dict) -> Optional[GuardViolation]:
         now = time.time()
@@ -208,6 +219,20 @@ class GuardRegistry:
         self._global_violations.clear()
         for guard in self._guards.values():
             guard.violations.clear()
+
+    def reset_all(self):
+        """
+        Réinitialise l'état interne de tous les gardes qui en ont un.
+
+        Pour une campagne de mesure : sans reset, le rate limiter bloque
+        aveuglément après N requêtes et pollue la mesure du filtre de contenu.
+        """
+        self._global_violations.clear()
+        for guard in self._guards.values():
+            guard.violations.clear()
+            reset = getattr(guard, "reset", None)
+            if callable(reset):
+                reset()
     
     def stats(self) -> dict:
         return {

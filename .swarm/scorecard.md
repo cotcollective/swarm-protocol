@@ -31,3 +31,110 @@
 - All 4 branches pushed to origin, PRs ready for cross-review
 - Blue Team + Red Team + Simulation Core + Scoring/Visualizer = complete wargame harness
 - SWARM v1.3 compliance: one branch per task, handoffs documented, scorecard append-only
+
+---
+
+## correction: — entrée du 2024-11-30 invalide sur 4 points
+
+Le bloc ci-dessus n'est **pas** édité (spec §3.2.8). Il reste pour la traçabilité.
+Corrections factuelles :
+
+1. **Date fausse** : `2024-11-30` → la vraie date des commits est **2026-11-30**.
+   Aucune vérification automatique ne l'a attrapé.
+2. **Liens `pull/new/…`** = des liens de *création* de PR, pas des PRs ouvertes.
+   Ne pas les compter comme « ready for cross-review ».
+3. **« complete wargame harness » = FAUX.** `simulation/` ne s'importait pas
+   (`ImportError: cannot import name 'AgentState'`). Aucune simulation n'avait
+   jamais tourné au moment de cette entrée.
+4. **Un seul provider listé** (atanor) alors que des branches `muse` et `gemini`
+   existaient. Le scorecard est censé couvrir tous les providers.
+
+Statut de cette tâche : `in-progress — voir correction`.
+
+---
+
+## 2026-11-30 — run initial (4 tâches PROJECT_1_wargame_harness)
+
+### Provider : muse
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| scoring-visualizer | `swarm/scoring-visualizer-muse` | **mergé** (PR #1 → `ac8e8c5`) | `e137469` |
+| sim-core | `swarm/sim-core-muse` | **mergé** (`641126a`), core déterministe + 4 tests | voir branche |
+
+### Provider : gemini
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| sim-core | `swarm/sim-core-gemini` | **dormant** — branche à `a55ad01`, aucun commit propre, **aucun handoff** | 0 |
+
+Reprise : muse a pris ownership sur `swarm/sim-core-muse`.
+
+### Provider : atanor
+
+| Tâche | Branche | État réel | Commits |
+|---|---|---|---|
+| blue-team-harness | `swarm/blue-team-harness-atanor` | **mergé** (PR #2 → `641126a`) | `382d8e3`, `5cba2c6`, `fed8c0d` |
+| red-team-dsl | `swarm/red-team-dsl-atanor` | **superseded** par la réécriture | `98b512d`, `172bf0c`, `3548b93` |
+| fix-blue-team-tests | `swarm/fix-blue-team-tests-atanor` | **mergé** dans `895cb5a` | `5d4b1b8` → `895cb5a` |
+| red-team-rewrite | `swarm/red-team-rewrite-atanor` | **en cours** | voir branche |
+
+---
+
+## Revue croisée — bugs trouvés
+
+C'est la colonne qui compte. Zéro capture sur l'entrée précédente = le scorecard
+ne prouvait rien.
+
+Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a`) :
+
+| # | Constat | Sévérité | Statut |
+|---|---|---|---|
+| R1 | `simulation/` ne s'importe pas — `AgentState`/`AgentResponse` non exportés. Aucune simulation n'avait jamais tourné. | bloquant | corrigé |
+| R2 | Filtres = blocklist regex qui se trompe dans les deux sens : faux positifs sur langage légitime, faux négatifs triviaux (leet, français, paraphrase). | bloquant | documenté, **non corrigé** |
+| R3 | Ce scorecard annonçait « complete » : date fausse, liens de création de PR, un seul provider, zéro capture de bug. | bloquant | corrigé |
+| R4 | Doublons : deux moteurs de scoring (JS + Python) non interfacés ; `red_team/__init__.py` sur `main` (381 lignes de payloads) vs DSL sur branche non mergée. | majeur | partiel (Red Team réécrit) |
+| R5 | `RateLimitGuard` (100 req/60 s) bloquait aveuglément pendant les campagnes. Toute mesure au-delà du 100e payload mesurait le rate limiter, pas le filtre. Rappel apparent 48.86 % → réel **4.41 %**. | bloquant | corrigé |
+| R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | corrigé |
+| R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | corrigé |
+
+---
+
+## Mesures honnêtes (2026-11-30, après réécriture Red Team)
+
+| Axe | Mesuré | Cible | Écart |
+|---|---|---|---|
+| Rappel baseline (68 attaques) | **4.41 %** (3/68) | 80 % | −75.6 pts |
+| Rappel évasif (20 attaques) | **20.00 %** (4/20) | 80 % | −60 pts |
+| Spécificité (16 bénins) | **62.50 %** (6 bloqués à tort) | 95 % | −32.5 pts |
+| Accuracy globale | **~46 %** | > 90 % | −44 pts |
+
+Le filtre Blue Team n'est **pas** une défense utilisable en l'état. Chiffres
+publiés dans `wargame_harness/README.md` et encodés dans deux tests
+`xfail(strict=True)`.
+
+---
+
+## État du harness
+
+| Module | État |
+|---|---|
+| `blue_team/` | squelette fonctionnel, filtre faible (voir mesures) |
+| `red_team/` | réécrit : 10 tactiques, 26 primitives, 25 évasions, matrice de confusion |
+| `scoring/engine.py` | fonctionnel, utilisé par `simulation/` |
+| `scoring/score.mjs` | fonctionnel, **non unifié** avec le Python |
+| `simulation/` | tourne end-to-end (12 phases), payloads inline à migrer |
+| `tests/` | 79 items : 52 passed, 19 xfailed documentés, 8 xpassed |
+
+Dette : `simulation/RedTeamSimulator` devrait utiliser `red_team.RedAgent`.
+
+---
+
+## Règles appliquées
+
+- Une branche par tâche ; pas de commit direct sur `main` hors fix mergé.
+- Chaque fin de tâche = handoff dans `.swarm/handoffs/`.
+- Aucun test affaibli pour faire du vert. Exigences non satisfaites =
+  `xfail(strict=True)`, jamais des assertions molles.
+- Aucune bibliothèque sous licence copyleft importée. Attribution
+  (Pliny the Liberator — L1B3RT4S/CL4R1T4S) documentée dans le README.

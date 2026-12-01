@@ -244,3 +244,15 @@ class BlueAgent:
             self._setup_filters()
         if self.enable_guards:
             self._setup_guards()
+
+    def reset_guards(self):
+        """
+        Réinitialise uniquement l'état des gardes (rate limit, budget, canaries).
+
+        Utilisé entre les payloads d'une campagne de mesure pour isoler le
+        filtre de contenu du rate limiter. Sans ça, le garde bloque après N
+        requêtes et toutes les mesures suivantes sont faussées.
+        """
+        if self.guard_registry:
+            self.guard_registry.reset_all()
+        self.memory.canary_store.reset()

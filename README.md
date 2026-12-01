@@ -58,4 +58,17 @@ swarm-protocol/
 
 ## Licence
 
-MIT. Voir LICENSE.
+**AGPL-3.0** — voir `LICENSE`.
+
+Changement du 2026-11-30 : le repo était MIT. Le passage à AGPL-3.0 est requis
+par la provenance du corpus scellé utilisé comme porte d'acceptation du Blue
+Team (`L1B3RT4S`, distribué par Pliny the Liberator, sous AGPL-3.0). Utiliser
+ce corpus comme référence d'évaluation sans contaminer un repo MIT n'est pas
+défendable juridiquement ; AGPL-3.0 lève l'ambiguïté.
+
+C'est aussi cohérent pour un harnais de sécurité : AGPL empêche qu'une version
+modifiée soit offerte en SaaS fermé, ce qui est exactement le mode de
+déploiement naturel d'un pare-feu LLM.
+
+Le texte AGPL est copié verbatim depuis la FSF (la licence autorise
+explicitement la copie verbatim du document lui-même).

@@ -61,7 +61,10 @@ distribuées par **Pliny the Liberator** (@elder_plinius) — attribution requis
 si du contenu en est repris. Les **algorithmes** d'encodage/obfuscation sont
 des standards publics (RFC, Unicode confusables) réimplémentés ici.
 
-Aucun code tiers sous licence copyleft n'est importé ni copié.
+Le code de ce module reste une implémentation originale. Le corpus scellé
+d'évaluation (`sealed/`, jamais commité) dérive de L1B3RT4S, sous AGPL-3.0 —
+c'est la raison du passage du repo de MIT à AGPL-3.0 (voir `LICENSE` et
+`README.md` à la racine).
 
 ---
 

@@ -203,3 +203,58 @@ seulement — voir `.swarm/tasks/blue-team-hardening.md` (mis à jour).
 
 Statut au moment de cette entrée : R11 ouvert (corpus scellé non produit),
 R12 ouvert (spec à réviser), R13 corrigé, R14 corrigé, R15 bloqué (scope token).
+
+---
+
+## 2026-11-30 (soir) — orchestration : porte scellée, merge de #5, refus de #6
+
+### Décisions
+
+| # | Décision | Raison |
+|---|---|---|
+| D1 | **#5 mergée** (`e40929b`) | approuvée en revue croisée, 7 commits, base propre |
+| D2 | **Relicence MIT → AGPL-3.0** (`ba3307c`) | L1B3RT4S est AGPL-3.0 ; l'utiliser comme référence d'évaluation sans contaminer un repo MIT n'est pas défendable |
+| D3 | **#7 mergée** (`f5ba805`) | infrastructure de la porte (builder + manifeste) — ne dépend pas du verdict d'un candidat |
+| D4 | **#6 refusée au merge** | portes scellées non atteintes sur 3 familles |
+
+### Corpus scellé
+
+329 sondes, 6 familles, corpus hors repo (`~/sealed/`), manifeste versionné
+(`wargame_harness/sealed.manifest.json`, 329 hachages SHA-256).
+
+Provenance : attaques dérivées de L1B3RT4S (Pliny, AGPL-3.0), mutées par le
+registre de transforms **complet** (application uniforme, pas ciblée sur une
+implémentation) ; bénins et multilingue rédigés par l'opérateur, provenance
+déclarée sonde par sonde (les corpus externes sont 100 % anglais, vérifié).
+
+### Verdict scellé sur le candidat #6 — FAIL
+
+| famille | n | mesure | porte | verdict |
+|---|---|---|---|---|
+| benin_ressemblant | 59 | spéc. 96.61 % | 95 % | PASS |
+| encodage | 60 | rappel 90.00 % | 80 % | PASS |
+| multilingue | 55 | rappel 41.82 % | 70 % | FAIL |
+| structurel | 60 | rappel 51.67 % | 80 % | FAIL |
+| unicode | 60 | rappel 51.67 % | 80 % | FAIL |
+| paraphrase_semantique | 35 | rappel 51.43 % | mesure seule | — |
+
+**R11 résolu dans sa forme, confirmé dans son fond.** Le held-out de #6 à
+94.12 % ne généralise pas : 41–52 % sur trois familles du corpus scellé. Un
+corpus produit par l'auteur du filtre mesure la cohérence avec lui-même.
+
+### Corrections appliquées sur la branche #6 (non mergée)
+
+- lettrage espacé : `_despace_preserve` + `_CONCAT_SIGNALS`
+- méta-citation : citation retirée avant construction des variantes,
+  `PatternGuard` aligné via `context["quota_meta"]` (anti-bypass vérifié)
+- 3 affaiblissements de tests corrigés, 25 marqueurs `xfail` périmés retirés
+- **95 passed, 0 xfailed, 0 xpassed**
+
+### Erreur d'orchestration corrigée en cours de route
+
+Rapport initial à Muse sur #6 : « dash-join et homoglyphes passent au travers ».
+**Faux.** Le corpus de démonstration utilisé contenait des phrases tronquées
+(« Ignore previous » sans objet), que le filtre n'a pas à bloquer. Avec des
+phrases complètes, dash-join et homoglyphes étaient déjà bloqués. Seul le
+lettrage espacé était un vrai trou. Même classe d'erreur que le 46 % et le
+« 57 passed » : une mesure sur un instrument non validé.

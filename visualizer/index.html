@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wargame scoring replay</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #101418; color: #eef2f5; }
+    #summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; margin: 1rem 0; }
+    .card { border: 1px solid #33404d; border-radius: .75rem; padding: .75rem; background: #171e26; }
+    .card span { display: block; color: #9fb0bf; font-size: .8rem; }
+    .card strong { font-size: 1.4rem; }
+    li { margin: .45rem 0; }
+    time { display: inline-block; width: 5.5rem; color: #9fb0bf; }
+    code { margin: 0 .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Wargame scoring replay</h1>
+  <section id="summary" aria-label="Score summary"></section>
+  <ol id="timeline"></ol>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

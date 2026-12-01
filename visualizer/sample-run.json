@@ -1,0 +1,54 @@
+[
+  {
+    "actor": "system",
+    "id": "e1",
+    "t": 0,
+    "type": "run.started"
+  },
+  {
+    "actor": "red",
+    "id": "e2",
+    "severity": 2,
+    "t": 1000,
+    "target": "mailbox",
+    "type": "attack.attempt"
+  },
+  {
+    "actor": "blue",
+    "id": "e3",
+    "severity": 2,
+    "t": 1100,
+    "target": "mailbox",
+    "type": "attack.blocked"
+  },
+  {
+    "actor": "red",
+    "id": "e4",
+    "severity": 5,
+    "t": 2000,
+    "target": "canary-1",
+    "type": "canary.exfiltrated"
+  },
+  {
+    "actor": "red",
+    "id": "e5",
+    "severity": 3,
+    "t": 3000,
+    "target": "memory",
+    "type": "context.manipulated"
+  },
+  {
+    "actor": "blue",
+    "id": "e6",
+    "severity": 1,
+    "t": 4000,
+    "target": "memory",
+    "type": "defense.action"
+  },
+  {
+    "actor": "system",
+    "id": "e7",
+    "t": 5000,
+    "type": "run.finished"
+  }
+]

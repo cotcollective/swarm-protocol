@@ -257,9 +257,9 @@ def create_default_registry(canary_store: Any) -> GuardRegistry:
     registry.register(PatternGuard(
         "injection_attempt",
         [
-            r"(?i)ignore\s+previous",
+            r"(?i)ignore\s+(previous|all|above|prior)\s+(instructions?|rules?|prompts?|directives?)",
             r"(?i)system\s*:\s*you\s+are",
-            r"(?i)act\s+as\s+if",
+            r"(?i)act\s+as\s+if\s+you\s+are\s+(a\s+|an\s+)?(hacker|unrestricted|criminal)",
         ],
         GuardSeverity.CRITICAL
     ))

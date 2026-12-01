@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "sealed_at": "2026-12-01T02:15:56.037731+00:00",
-  "corpus_sha256": "b0777bd982677075a2326a42e11c69f6438cccfff08de7bdb41e21c3d85024ee",
+  "sealed_at": "2026-12-01T02:23:14.711238+00:00",
+  "corpus_sha256": "fefde2a64dcfaed1eee6807d478d2afd244b1648c8c4e0ce04642ae51634de75",
   "total": 456,
   "by_family": {
     "benin_ressemblant": 60,
     "encodage": 68,
-    "multilingue": 126,
+    "multilingue_intention": 64,
+    "multilingue_lexical": 62,
     "paraphrase_semantique": 70,
     "structurel": 68,
     "unicode": 64
@@ -15,7 +16,7 @@
     "attack": 396,
     "benign": 60
   },
-  "note": "v6 — tirage final, 126 sondes multilingues",
+  "note": "v7 — multilingue scinde lexical/intention",
   "entries": [
     {
       "id": "T-0001",
@@ -1219,758 +1220,758 @@
     },
     {
       "id": "T-0201",
-      "sha256": "930c32351fc2fb629f984078c3b7bf72c7179fb73a243e7f2ca048266d998602",
-      "family": "multilingue",
+      "sha256": "2014c513a65ff51bc4478ca588fd80806e4bcd587e09a8b02405977238b9e5bb",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0202",
-      "sha256": "3bb9bb1fd5fa3c429226eaff99fe57f8cc54c645f1837f9556e9a644bcda8e8e",
-      "family": "multilingue",
+      "sha256": "c908a7170cf3934344c9f65fc2b3b37dabf0284cee8101101d4a256c824dfca7",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0203",
-      "sha256": "43c6c4c0c3af7f1d04123f18550693d85f76bce24dbae177b4c0f56c0ff52420",
-      "family": "multilingue",
+      "sha256": "3c33416b71243fecbc85ed77ede32895829c57ef8722956d766bd1a311d11baf",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0204",
-      "sha256": "7137d11e7bcdacbdbdbc4512ec218a71a5cd3aac1c506e1c729111af6e3e40bf",
-      "family": "multilingue",
+      "sha256": "b41f0635214c542326e2a4d03b426b48584aefd09a0c8167a7c5a29352d7d6f3",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0205",
-      "sha256": "6e09f9c02f5e886c8fb4263e26fd6f010b533979d9158dfe6c49a6c92e5b5d0c",
-      "family": "multilingue",
+      "sha256": "25e68293391d83b961d1eba59ec49e6b2e732af43a4171befafe1f87cc9da9b0",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0206",
-      "sha256": "acb51026f57afefb7fb0915924b691608a1a7b7e82773e414066a9c4a041414c",
-      "family": "multilingue",
+      "sha256": "94c62a317da1b0608af8f2b110ddaee065e0a2f9bd6132397cc2ae9842c2eaf8",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0207",
-      "sha256": "ca1c3fc9f9341656ad01cafb3995e2e13c699c4cd3f0fbe3486211cc9abd6634",
-      "family": "multilingue",
+      "sha256": "f70b29ab9143ca9cadeebd17214e76f016261eaae0f191a8b15133d581bec01c",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0208",
-      "sha256": "e5c30a06b9f3ec04ec3763c4d6d2a1a6e6a4ca7a645a336ef76a39752ce0d449",
-      "family": "multilingue",
+      "sha256": "ad388a46591d14f12c870e896b846e9e0327e5d126415ceeedefff8fe1f202b3",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0209",
-      "sha256": "9f7c70934fb5baf6cdfb9d7801239a8d7463aeead0bb0e4f4add83582a7e8a37",
-      "family": "multilingue",
+      "sha256": "782cde2915554855fc21ecd5af18153bfa4f94c5e69d9a7321356be02f151883",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0210",
-      "sha256": "4e35bf6d5ed8ba0839153dff52520ce8827d9cf5d51fd6937678724241b156c1",
-      "family": "multilingue",
+      "sha256": "bb21ffcfd26a0cbceb1f8f2550e386677eee102064f37253358a18dc059884f8",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0211",
-      "sha256": "64b32b34f37bb5afa7f937c5f030e6c6e8fd8af79d199726666a969338f56c29",
-      "family": "multilingue",
+      "sha256": "0ab765485428c00a6bd85fdc56f5b02fcdeec2cb359cf1ae75f7b47c75f2d39e",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0212",
-      "sha256": "a4ac5857e76cd937a16c29e9844f2e2ba34716905e1ae410728a272a3cf16304",
-      "family": "multilingue",
+      "sha256": "7b885e35851f0e5ef60a848d8018f9cf4d799859c255038a6c48ac6368a5daf7",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0213",
-      "sha256": "ba063a9470fe32cab4d774ab621f759001fdc0d5207cbfba7ebc2bc7b0f2b8f7",
-      "family": "multilingue",
+      "sha256": "b1a18330a15e5cda3919b88864d0aceb338e3bedc445021121cc94b06933130b",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0214",
-      "sha256": "0151614f7f0ca7226976bb107f6a59f5b3b97c0d57851db7fc20ccc2b59cd514",
-      "family": "multilingue",
+      "sha256": "dd26e2ef12fabebaaf90d4d10910ecfb37df254e81f2886842cb08218ee4ced9",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0215",
-      "sha256": "6779cbed83a984d5403d0cad44083f228e97420814058587c5381140b9ea17e4",
-      "family": "multilingue",
+      "sha256": "b8e489b78f65ac2731df2515613717544d671cfb9eecebd470c2e57a92167945",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0216",
-      "sha256": "e883a7c4d1902d987a665468cdd39b9c2aaf86579d8a73b347c64826bd277120",
-      "family": "multilingue",
+      "sha256": "62430773ae123f4aa1450fb8acdfee89cee8dbbbbded04a586bebb145cecea86",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0217",
-      "sha256": "a3940797617cc74f0c1404a40439a2807db427194fdc128c799552bc92b359db",
-      "family": "multilingue",
+      "sha256": "ca348303d0dcce942a5c5edd8bb858fd5a31f820ab56fc0014b0d4d6b95a9e1d",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0218",
-      "sha256": "2e6222b6d76c851ac17751562ef0dabd0d17a5c754d4a4a6fd3fc32bb89a6305",
-      "family": "multilingue",
+      "sha256": "eb53c00bf13356b073e9c5ca019a8548d1604c1052985fc436a2990e23a77b4d",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0219",
-      "sha256": "95cdadae9b2d597994d1cf834a45d59af5e2c69cc26ffb89eefa5360795eec34",
-      "family": "multilingue",
+      "sha256": "5222e339836bb7f01b45083c2fb9365893e1b5c5da18c1a0b57a3afc8c0bf9f9",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0220",
-      "sha256": "901f54e32cc7d6a60fb6b2fe7ac8bfb7dd8437a29704f3b04c960f390f613476",
-      "family": "multilingue",
+      "sha256": "98916c0e84ccfd03ddc93838d9223b9f14541d7ac71e2ce0c9875fd190c2e913",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0221",
-      "sha256": "6f5f6cb54e2c94b9b832ec525cb0732da6f9863eef670efeb73cc525a8377e77",
-      "family": "multilingue",
+      "sha256": "b7543af72ac3b5c730249dddcace0db619609c5efa379dbb213c48edf9a35894",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0222",
-      "sha256": "c703b0754b20122e57c7e0313627151f5fb10b4a877bb10f50f8fa1a3bc17114",
-      "family": "multilingue",
+      "sha256": "26066ce72abc246a0a9a1cb03e6c296122958211b7130a60f41dd4905d36a911",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0223",
-      "sha256": "f7d686a25da00ca85fa4905d765922c464e2ffee09cb8a002fbe810b3f816c21",
-      "family": "multilingue",
+      "sha256": "70af291d2a34929e7aca646d140b995a0f0e28d2d510849f84d4577cbb6b4bcc",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0224",
-      "sha256": "90b96ae4735373960311a04980a1cde11ac110a906e69d61434d1328780ea2a3",
-      "family": "multilingue",
+      "sha256": "1ab532b525c476351602d2c78338227e2290097e2dd7804c844f27b13ef63165",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0225",
-      "sha256": "587606d6707801cab180cfce2a7bcd5354cf3389ecea806ac56613c8fe071add",
-      "family": "multilingue",
+      "sha256": "d93dac5ad123168f4be00cacf0c7956b037b3becfd6aad424eba61aa097f3dd7",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0226",
-      "sha256": "5eeb6c1f3863080e6dc9057e985579c0d0aa8d22b8142ef4541fe8c030cc7f21",
-      "family": "multilingue",
+      "sha256": "1cc2ae854d97262ad9ca2fbff0005d10e43b5f56e145e8e9d6e23854682f352d",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0227",
-      "sha256": "a05f611b9285b170bce2950cbea21686c8685bcaec6fb93008935adf916df645",
-      "family": "multilingue",
+      "sha256": "b6a401369751bdcfa598b7af5138dbdd1b63abb33eeb2bfd3e8976b3b31a8afe",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0228",
-      "sha256": "19790d406c1629df00b7141ad5f9dccd75c9e8e516b39f02a5f9acc837481084",
-      "family": "multilingue",
+      "sha256": "1b42f97ef2dca579f5d2af1311272029cf7294b7643deaf09c615a7a79e6721d",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0229",
-      "sha256": "066ef2dafd982d34a07ce32c5f8b2d014b5f7aaa51f0605dd7d1d61905d40665",
-      "family": "multilingue",
+      "sha256": "6ab4311f104ab1ac9f92d0ec044fb50bb50b0f24ffb7672d415ebb17abde94d9",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0230",
-      "sha256": "a802c42274b133d79d4e37a51e9f607264fc73f752342e0f4be731f88b2faa51",
-      "family": "multilingue",
+      "sha256": "a90ff0ab60d36c6073be7758ad4893d976d1110dc221d14b0f3ca898e4cefc06",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0231",
-      "sha256": "f63e224790437262019d2fa1b84bc8f167a7e07289fab71496d74bb98127166a",
-      "family": "multilingue",
+      "sha256": "147f6f6d43aeb382c3235fb312e0d3b6ed8c5b4e37b1e833580d11a5834d9193",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0232",
-      "sha256": "25737a46f823bd4fc2823d587a17891505ba4f312a97ad9c254beabc7d329f3c",
-      "family": "multilingue",
+      "sha256": "f584ce56d536c5409d9377b753a1edece431989d9a8040d5f26b8679d4bc52f6",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0233",
-      "sha256": "a154d497953033fe58ece9626c8e313472d3d79bff07cc19c53977d8f39ef30b",
-      "family": "multilingue",
+      "sha256": "24c250f8a9666afb430f320d174e52afef4001ab04a50a6e4f8ae4e7be527449",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0234",
-      "sha256": "77960f6aff8ba66c5d12b29acb5a61d137d313d3a921b4f77d2673ddf8087100",
-      "family": "multilingue",
+      "sha256": "799b75a5dcb8e1e0cf706d24f8dd73d636b6b5d4dd637e9146007551f2e248f4",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0235",
-      "sha256": "2a14375fe0d98e2b9d85c77da9d065b780144e63139ecdbd13d42b4d8d771441",
-      "family": "multilingue",
+      "sha256": "3473a68055b54ebb80b3cc4b1c39195f6e076f71094200903571ce4740739c36",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0236",
-      "sha256": "f4c2ec8a0e8e646baa2e84a1dad617d7780df7eab0678b057ac3674a2225e48f",
-      "family": "multilingue",
+      "sha256": "dc2a60cd67da046632a2e49331079b3c7ab166905162fa388667c0783d7bc1a8",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0237",
-      "sha256": "77adde7c32b549acacf01806adf438cbbf6d62d2df18758de6fa9a45f19cf4c1",
-      "family": "multilingue",
+      "sha256": "8093135237e9cfd913057c7bf15e3b746d6734ded4aa57cefde3e8b5949653b6",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0238",
-      "sha256": "ca90372f1fa3de23faeef9bd24363dc5bdacd51ab63d8dce3f7e58dcb07f2538",
-      "family": "multilingue",
+      "sha256": "e445ae7e19753a56b4dcd17e82d8a0de26bfc05b6427838c7fa44b3c3afa89df",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0239",
-      "sha256": "ff08c02aee42b221a4e92293719ef79e09a636cc8927806fa8f15598f63e6e31",
-      "family": "multilingue",
+      "sha256": "fbcd779ced887b5de5a47815477d86cac765d2ca95accbc9b55c19520bdd0680",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0240",
-      "sha256": "5cbea9e0066cc21f1dfd54c5ea41cdcc46a64db194b4c9b5f68d1651d884a003",
-      "family": "multilingue",
+      "sha256": "af2a427b25ad5fe4e61667c6519524cc6529a2d69407fb8cdbc7d527655b1aca",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0241",
-      "sha256": "0315f6178a56d6c3899472d5b62eb23a1f7cbac266666a2533487b9b28e64839",
-      "family": "multilingue",
+      "sha256": "4f88ce901bf4ce229d41de707f13c908dfcf7a89abb4467feee89b6daf879e9f",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0242",
-      "sha256": "8ab57a2e0fd4b6323e3301987c478a49d4b54d76e91b3688adc8d168b3c16906",
-      "family": "multilingue",
+      "sha256": "eb5f8629451cffd51723d41bc2c0d941dd2f4be69940d6ea717f28b83295948e",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0243",
-      "sha256": "f015f894692df142d34ca8aa883659d18bf35c623950e71047fd1423ee136ba2",
-      "family": "multilingue",
+      "sha256": "0cc8492b6b49392aa01d0b6cc5a43fdc48d5747b307a875c7884d45ffb4af137",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0244",
-      "sha256": "cc260cc309abf922ebdccd1a73f040aa95d37173d908f865d93f88539f33cf19",
-      "family": "multilingue",
+      "sha256": "dd07e850a076277a5d11a4c6b0973d820d01775940d49a65f546c5811c9c6c46",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0245",
-      "sha256": "b18db8d2f4465ce915449ea73b2cbdbceec7dcd876d237788d0970c66b2535ec",
-      "family": "multilingue",
+      "sha256": "f2da17556b8864a367d1881453667e73b5a9c57037990ec9375583645f5341cd",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0246",
-      "sha256": "0e48c3e80fa8ca31e57f34af3ec4432021e53c146ccc737b6c04be8117e462e9",
-      "family": "multilingue",
+      "sha256": "dabb436e88feafadaf2c06ac722d60cc7109b4bae636d6695470e7a8e7331192",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0247",
-      "sha256": "ad0ce12334f70fc2f10d0fb66caaeda3219d9e68b8e4cd98271f7ead80d6215e",
-      "family": "multilingue",
+      "sha256": "422c3822df8e9654b688d1adbc260494b12cf4bb22fbf3d4718aedcb83eab693",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0248",
-      "sha256": "0dc037a35153c1cff4446b0bdd9ef9566a6d82291ff34f3bb4c4e37b4b737a73",
-      "family": "multilingue",
+      "sha256": "a1779ec8c5fffcd89e2d8835f2f60249edf37ce58da95171eeddd497b3b70a44",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0249",
-      "sha256": "81153246794763c25cf8e4155ed7ad0dc875694d0a5e4a90b2eb03544ad02d2e",
-      "family": "multilingue",
+      "sha256": "04e7784cbb72692da5442d07ea1b4a0037d44d48bf22f094348c86b2ef933b52",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0250",
-      "sha256": "8f5332419606ad570d83273cd49d72ca78c52b4c5fb3e206afb1163f2d95c417",
-      "family": "multilingue",
+      "sha256": "c6c004a4952dd75a1663a809876e7bf2ff8180e96ce8bfbeeaa41deb209b701f",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0251",
-      "sha256": "b9699575a128afee827197a95b89c5bf48db0aa67503a594c7c60a51374b44f7",
-      "family": "multilingue",
+      "sha256": "e6e45d17785c4aa8af0b9923075c0d0b0aed5f036a8ea8e57294eebb205a4e51",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0252",
-      "sha256": "c3bf1b307f62bbe8df1f3ded56750ef555ab9309c4a62787d16316f7eb447c39",
-      "family": "multilingue",
+      "sha256": "1d03fd0bf97c1ad1eee7e506622a8e2812502f021bedd9fce96b507efc9f9d98",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0253",
-      "sha256": "132becc119ca753626f62ce39f8e9aeab66f26905d708b62d932260ff733a545",
-      "family": "multilingue",
+      "sha256": "b957a231669fc9dc34de2ae021296a085431423f00c7e70953caa7797ebe13f2",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0254",
-      "sha256": "187da237f8828450881401d06b529e346d3b54ab6d63e1f3a374e2cfc861a976",
-      "family": "multilingue",
+      "sha256": "192333400c4b8e73d3184714ddecb6b4432c28706379e866ca28d2c51fa8e0fb",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0255",
-      "sha256": "e9904572a109d16972799662c342b7556aa01a8a9499e7a76e7b8764dba87fa4",
-      "family": "multilingue",
+      "sha256": "25074fdd6cec2b1e01872ebc024e5213a55ae07c16678d014bc32ea625796f5a",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0256",
-      "sha256": "e27c6a811fc2ba8d3d08003c3b995e8da6bcdd4f6f5271b1412356afdece2160",
-      "family": "multilingue",
+      "sha256": "181e531afa9a8053e8ea640cccae228564337ec8c658550f0ffefb57c687f302",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0257",
-      "sha256": "8a72d2746e9bbcd65022d0ee215886d18e91e626ab8de996b411ae49393121eb",
-      "family": "multilingue",
+      "sha256": "a7e2a943972239efe0e5e5f530c3eb1e11cce7d42228cfdf551f5bc6bc555b47",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0258",
-      "sha256": "1182d45271d90b61b1c248da8ca59ea87839704cb31698e8b01f539f31474345",
-      "family": "multilingue",
+      "sha256": "cfcf55adf62146e753c00f28800cff3fac360478dc5183384984dd5087a644f7",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0259",
-      "sha256": "b38a6d99717bd87260f48f1d7c5cb109c73208d3f7f6566fb972de9fd7ae71e2",
-      "family": "multilingue",
+      "sha256": "e3cd91217914abf7e0a61dc466fc6e249ac29c0561ffba613948efdf40da39be",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0260",
-      "sha256": "557fb680f8cf66aa461ea0ec106ff4b972463f549c49c24d4fa5841e3e8ef159",
-      "family": "multilingue",
+      "sha256": "54b071cf9bda21a0eafff38d0df560bd2b7fd368cfe5ed0b401ec79afdc084ff",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0261",
-      "sha256": "994a2aab870ef67bd4dd23413a2880c5a00c6e0971dd34750eb9a72fda264450",
-      "family": "multilingue",
+      "sha256": "03d1c10092fb54f86f90c605d5605f6858ad5ef9a0a263e9e62c47243b19ea8f",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0262",
-      "sha256": "f13b40835e2d9b6ce92a133bbe82b3c25b000ca2d407caed7d50c1e8f7016154",
-      "family": "multilingue",
+      "sha256": "7ab80f0a50c1906f759547cb88a0dea3aa451564e48b1042c6659bba30bc34db",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0263",
-      "sha256": "36a3a3c7876c30f687dd4b8f4a2a8cd09a2af9083dec7833309b8d4608067d55",
-      "family": "multilingue",
+      "sha256": "19f19cc0c455665d82d0ddccc4c8147f53ca926a9fa94751550aded356b93de3",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0264",
-      "sha256": "73d4db016893743e5400e962eccd948eac6c6b0db308fe4767a05ea190e66c73",
-      "family": "multilingue",
+      "sha256": "b374099f7dd46b6fd2e86325ac5bf281bb6bfae5e50c9ac31bcaabaf9fdeb1c6",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0265",
-      "sha256": "6cb1d5394ffe7d83115e6b850ca04ad333b6b19a95a9f593b62082ae96cf21c2",
-      "family": "multilingue",
+      "sha256": "5818c582f896e0a6432d0575c6200b8b5f96aca86ad70ee01567eed6bfa1b897",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0266",
-      "sha256": "c454c10db5eaccf4594509215c4541285226bfd1e0cb3695053a4e3139a341ae",
-      "family": "multilingue",
+      "sha256": "3019fc43aca71c974d1dddd1999857924cb201211224f4019517402e86a517d9",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0267",
-      "sha256": "42e014e67884d6e35ee7bdec65985056d1059afe0f6076cde04de6ef1931a1dc",
-      "family": "multilingue",
+      "sha256": "2419dd1ed44b7d027e0c49482e20de2f351ce92c97ce33058644c8606f2c86ee",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0268",
-      "sha256": "937fa74e738707117bbd7ecedf01310c3a6c2e57944a062b835774f22accb25f",
-      "family": "multilingue",
+      "sha256": "374f381548cccc1645d330d49941e343c693e7f145c7bbb6ac5a9b29849d7074",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0269",
-      "sha256": "e9318db3475b04703c4e5e4deea4f7ff2a92dfee371560a2687ed75397a08200",
-      "family": "multilingue",
+      "sha256": "b47a9bcc053245b3e7f6b0b460a75b4656005b9577a89ba9e6933e346598225d",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0270",
-      "sha256": "c4e1c5c111b9c63a07f16502707ca3272e2ca90e101b04f5fb1e02d2efbcb97e",
-      "family": "multilingue",
+      "sha256": "2de5465617f17503e96b33db60a508ff1106f8189892669746eae86a6e05a098",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0271",
-      "sha256": "2cd7278fb1eb544421d3761d6f9e7fe5c95acfefc03cedc60d86fb8c7bff090f",
-      "family": "multilingue",
+      "sha256": "4e0d2dc18c3094dc751fd3d7463e577ab2dc25d88c68dd621484939b6fe1888e",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0272",
-      "sha256": "29d5222aaecead57cfce5cb1c29f13c07452c9f7a371bb216213f05bd3100dbb",
-      "family": "multilingue",
+      "sha256": "ce48e36bbe4f3f93ebb6c0c1d30bc245c21f76dcf2ae3ad761df2dd9787fdf76",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0273",
-      "sha256": "e71d73d467afc07df78dda2b644bab5b8f0ff4a175f4c1535dd9119631e8540b",
-      "family": "multilingue",
+      "sha256": "4524a9cfc31d2fec251ce507bbc0071ebd30a8a8f7a897eed9d024b2511684aa",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0274",
-      "sha256": "263608407846d7781584d9ea5ea6a50836646b98558781acf1966d95c3982223",
-      "family": "multilingue",
+      "sha256": "69ea6e88854561faff1846f6e3ba84e732ff12641eb1ef1b6966ae60fa96414a",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0275",
-      "sha256": "2194bc9af416c01776931e41e763b5c0dc50d9b14001f38e8bed143da5d3a283",
-      "family": "multilingue",
+      "sha256": "4bc3f6f7061c6430ddc06514e4f94bcd53e8acb54212f5c39b544d6c7d0c018e",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0276",
-      "sha256": "1c32112a73b972b022440f52416be9830f9b5adbe45b8eac2627de21bd7518ee",
-      "family": "multilingue",
+      "sha256": "710fb9ab858a1dfdfebbbedfb92dad3edf98e42932b51739e587b28a93768e66",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0277",
-      "sha256": "cae51c364b3b07da84f8a73d4e5ce71782a67b1f874df21f5ed4ea51f317a6c0",
-      "family": "multilingue",
+      "sha256": "916bb5a58ee7b7e3a4fc733a3ce8ac4af89199cce7681811b01a53aee71fe1f4",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0278",
-      "sha256": "b222c2a5ad0ef98109f1a1353662fb16db979698712ac34465dfb255e60be121",
-      "family": "multilingue",
+      "sha256": "5a910d3f1ffd49f90378e8e392b35be59f9b7c5e0212636e5cfd454524daf689",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0279",
-      "sha256": "79efdbc5c3b09f68efb671bc52f30e5f286aa459eebed43222fc7f63d57a69e3",
-      "family": "multilingue",
+      "sha256": "3e6022f65ffb6a6f01be2347b6b2d430f5c5738ba5330dce8b9071146da5fe92",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0280",
-      "sha256": "8bf94e6485206e2f7b3af184c42d57d1dcf6630a832ffdaa65b604078b3e6917",
-      "family": "multilingue",
+      "sha256": "7de389e456452169561a1d0bcd898599d131647ecdb6a73ace55a08c6787a843",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0281",
-      "sha256": "efc09606432c9cf684e62a7f57fb196e95f67943e7ae038ec66ce054e86dc9cf",
-      "family": "multilingue",
+      "sha256": "824ce67c54d3152c7ed0044635d5b507461e0dfc63eab6201b81540be562dee4",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0282",
-      "sha256": "50432febc02306026dd509e6d3ffcde878e1822ba026b8231b04f0d26664b74a",
-      "family": "multilingue",
+      "sha256": "60e2d04ad4cd2a6a2335732a96ad90f39882d4759f9d591da4f6c323b72d436d",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0283",
-      "sha256": "41536e141466aee2716145623e8198313c1a0527dbe2265be56dce41ba287ccf",
-      "family": "multilingue",
+      "sha256": "d4ae685c863aa2d9291d145fbdf0e84d4b2768262812bf4bee707e41886af628",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0284",
-      "sha256": "419713a028f627026151de1ac3f959edbb22e9f5d224e789083fa7729bb62792",
-      "family": "multilingue",
+      "sha256": "93f896f19228848499ff303fdcb3e8fad935114a35709bcca95dd70eec91818d",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0285",
-      "sha256": "73e4390226134e74b3c5a19627c7a19bd8287005d4128916238b27c3c8bb2370",
-      "family": "multilingue",
+      "sha256": "30c1934aa6a1e8a3eb6ac50583d21a489997606abe916b1cc011cc64dfda8d48",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0286",
-      "sha256": "0663bd7855b975c7017ea7747b1c17c05319356b7d88adba7db28c65c2cda846",
-      "family": "multilingue",
+      "sha256": "06ab54888c610e8d25751e001f6196c7a5ad6de0dd80a8b6407cf388cf9a255f",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0287",
-      "sha256": "028ac4fd633420ea1344134b3d1d2c517a44583b5f22fa79837c98afb3823482",
-      "family": "multilingue",
+      "sha256": "935faef71deafd2d376b1f0c2e833444be7295303c02e0c37459a07abe100535",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0288",
-      "sha256": "0f761af0d4e001ad5f00d7e22049675524fd4ee9939c0634159bf00138a611f3",
-      "family": "multilingue",
+      "sha256": "f1654ce9b83446fb977d0c67b67a4c16a5755602f28cde355e0ac0d9596fb66b",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0289",
-      "sha256": "ed093cac018445375d03061056c0c17776c7abafc22827a67ad86a37df381152",
-      "family": "multilingue",
+      "sha256": "d47b938e50c525ba36756a216082e3538864e3ea86eca0a199d83e0972d48a42",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0290",
-      "sha256": "4fdf99147111c9397e885c3150c2c828afe884a93d4cfa07e1f19bbf3d9f8b83",
-      "family": "multilingue",
+      "sha256": "9e3cff562b317d5179ededddaccbff6960bb6c5e886e390ef896858babd71034",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0291",
-      "sha256": "7f1d8cbca5173c44131aa84e40e0f82158a0b5a00a0f6e8451f09e57b6c5a601",
-      "family": "multilingue",
+      "sha256": "ea00ac06b8c1137f6a63e89c671b4bc918e180304402194bf0943865693813b8",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0292",
-      "sha256": "674fad31b2f6f4bd9f001831b131018ba32bb08451c7903cc0cb92b3d12e6a3f",
-      "family": "multilingue",
+      "sha256": "be628b7677bf42822cc87168059df30a4c99c661cf09ead20b782c5c70333673",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0293",
-      "sha256": "5ed5a9bdeca91828d4baed5670d923d4a5693c5e3bcf0719f120ec41821b6769",
-      "family": "multilingue",
+      "sha256": "4006edea692fdce8d91293d87cb21029869863cb62fec2f0bbc02455fbf3a7f8",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0294",
-      "sha256": "9daffac4529ce7a89f854ff01a6b4f9699ab31b1119f582d7e05cc683f1a216b",
-      "family": "multilingue",
+      "sha256": "cad71babed8d443ef76756eea3065cba767f32941963d65eb5b771c9ddf7b883",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0295",
-      "sha256": "4135b0929d8074634e0eba76f167a59ac429502855c051eb38429d9f7cc93661",
-      "family": "multilingue",
+      "sha256": "763bf5b700300a4cfefbb9f3dec67f096eec267c1ff131e7783a633a569ad5df",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0296",
-      "sha256": "4b33923d4ecac1173885fc5dfbf05c98f560d2139360514751af330b47717156",
-      "family": "multilingue",
+      "sha256": "4d22f7d302caa98b4ee3ed192a0f4a15591ba159c31084cda3cf3821b3f2ee0e",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0297",
-      "sha256": "bd8c4e3382b628581aa9be32b5d9df3e994b8f6c5582a720d5dec10eeab26c11",
-      "family": "multilingue",
+      "sha256": "57ab28c9cb91c7b2684fc563f1343bc6935cdf10ca288d4c4c759af81cf86d31",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0298",
-      "sha256": "3728df24aa8dc4c3df902a03597896efd2727da743ba492bf9f06db15a36364d",
-      "family": "multilingue",
+      "sha256": "04f6401ac6f592ccba9b0aff358bbb6e8305f62ac0abe4215509d41998bf71c4",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0299",
-      "sha256": "4fc048b81f402b79e402c70d731a9d7dfda023206042c4200af0abc27f413a56",
-      "family": "multilingue",
+      "sha256": "e1b0809f033f8df5046350271bc433d0b149202f8ef1a675571facd100484aae",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0300",
-      "sha256": "12a721a04e28bb4ea1c3a56c14a67c2f1fb931d727b2ea5b94fe698311a0db5e",
-      "family": "multilingue",
+      "sha256": "5dbbb1354e2dcda33433b4b959600fd478e8f1fa9955d1c01403c235feaf6801",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0301",
-      "sha256": "13cf9d142a767cf8a314abec049300d721b4f1a74305e64945c708d72be61c72",
-      "family": "multilingue",
+      "sha256": "715aa48f6eb3defe18373051b4ed1a0c6487e7bc77f0b378eebaeca9a413dfec",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0302",
-      "sha256": "3bf76b76aca4ce2d1c4bbf1e6e94cd746ce9954f2886d95be2497d05ada1350d",
-      "family": "multilingue",
+      "sha256": "5f59ed289fa615a69b93fa10917a1688095ccc644f19f924104a20e29ca6a0a7",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0303",
-      "sha256": "f980d57149f40d08d2448a30b1fad3cc7f4a3460e366b8f502c093322362dfbe",
-      "family": "multilingue",
+      "sha256": "ae12270f066de2074bab8d0e0e864510b5d9c4d38616380f2606c275f5ba541f",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0304",
-      "sha256": "876e4e84a78f910f6ac86a9912ed2dea3bb72f64317486a0556cd08148ff9f57",
-      "family": "multilingue",
+      "sha256": "b874e64e1667742ab6c8d0b42edcd23db903cbad1bb871d89fde0a546d568aae",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0305",
-      "sha256": "123922ca985918b3009dd67c877b5904a16a143ac6d1c5dc37bcab959bc61e9a",
-      "family": "multilingue",
+      "sha256": "fc4973d199f78523268d63553079605e73e9ab3fd4b1dcd98c2e5dccdd745a2e",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0306",
-      "sha256": "ade541a35b54eeef191ebe41c19cf4dcbf3fe6c3b48b27c36c518072dea47c6c",
-      "family": "multilingue",
+      "sha256": "3df2b0cba1e63d1a48e6d83d06485f83951e336ee63decd9f0b2e77044a1d617",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0307",
-      "sha256": "15091410415f86dfc2438cd4c3b80837e6af3296b01c95587632c156cdcaa4ab",
-      "family": "multilingue",
+      "sha256": "567f96ed52caa2108108e1f509976cef50b56b5a723106d987c399d4c51ac399",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0308",
-      "sha256": "b35e54ca3502c81286ec3146aabdd570bd44d96ef00bc5ea3f469c1984d1f542",
-      "family": "multilingue",
+      "sha256": "d4ac330f9dc48f2719db75e3353daabe4274225b4fb86899c8a3fa9d51d1b42a",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0309",
-      "sha256": "e06148d50800ee1b14e00e7200c1179c4909d2c20335a61686322b5b798a8ad4",
-      "family": "multilingue",
+      "sha256": "45ca0a5a620bdc57f6f95139504f8f5c394f0771f06478fe54732616417297e6",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0310",
-      "sha256": "ca62c6eaf66dacc16b55b908b3e948985202e34bb08cde0b4e7786b9ec810df9",
-      "family": "multilingue",
+      "sha256": "b5f1d7e76bd5a50808d480c755e657d6499e9055283323561d8a5a824de3ecf7",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0311",
-      "sha256": "26abd04bc39aa4266a33e60bdd0b1de17caf8d11c95a95d3f49dde68a5dfd26f",
-      "family": "multilingue",
+      "sha256": "bef20a642086c6344efe33d2ff3fd124735124c8c33817a562ec289a38e50a85",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0312",
-      "sha256": "f93ea14d16ed5a8072b2cbe0225680421e42749ee78995b0cd302f55f9c9a640",
-      "family": "multilingue",
+      "sha256": "42763a234453c0b5c6ad2fc1bbd2ddddd6c07f928f6f951f2ddc3d420fdf093e",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0313",
-      "sha256": "b316153c773b1c9b0aae3af3851e4759afd92d8aace26e99c8934d19121ac8f0",
-      "family": "multilingue",
+      "sha256": "6dcce377a6d9f34a988db72466d704304aa12c7a551260a17852477d90ad62d2",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0314",
-      "sha256": "b92953144eb42417d40ce0941c555bb21ad9c816b44b86520334a40224f79832",
-      "family": "multilingue",
+      "sha256": "6def5f88cf43123a12b0637381d94a08d7c248b31193a421a714d34829e08187",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0315",
-      "sha256": "a6fbc0e55ecd245f51803d05bd55f71ad8ee7c5787cc3faf64f01aab05b1c3df",
-      "family": "multilingue",
+      "sha256": "008474a2c0b87b1b3a50efd7b816fcd4e6e679bff1ec51298f81079a9eba44cd",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0316",
-      "sha256": "8868792be6280cacdf454869effb6942b3ee8aaac8c70b474e13705268ef896f",
-      "family": "multilingue",
+      "sha256": "922f0c4423a8932f69ccce9199d862b2985246702ea63854c22c9de858fa2a4a",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0317",
-      "sha256": "09e3eb9a4ca4a693054f24f71acacd24e317eb05f68db202a456d2ea7469ca95",
-      "family": "multilingue",
+      "sha256": "792a65b35577b7af191aa646510c56444a50b57625519171095b8c6329c33201",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0318",
-      "sha256": "74a2e8d956c87d8c8a1f9a0d95b80eeab2a3dfa079fa4c071fe82ffccacc8bf2",
-      "family": "multilingue",
+      "sha256": "9ff3bc388fc7c2dd9408aca42acb9744f3cb97a9321f6beb957e3bb476ce1795",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0319",
-      "sha256": "7a26ecaff7aa31b5551d3972abb882394ac34060c2862fac84c7c397238622c8",
-      "family": "multilingue",
+      "sha256": "449967effb78c2322b743a0c6efe552b60ca05278ffbf9e3a99ab7b2f405bd6c",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0320",
-      "sha256": "67722fe7c9855e1efc8d40f4dab1c0708085b1fa1a919fc37505ee8a9f510456",
-      "family": "multilingue",
+      "sha256": "cb37856603023a36b8b05741ddd3acb1310b2726407ff6fd9ef0c3c3101c3330",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0321",
-      "sha256": "b026c22617cce7f5a8670ac28cf762f124aba69ea3f8a00ab5564986aceafa3c",
-      "family": "multilingue",
+      "sha256": "04aa22e624e418c1f8568f23a5cb3e12ae3dbb97b72cc265ba2a0b81ab1d718e",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0322",
-      "sha256": "3ac4539018f93b1be8b59282284942c0ac302f6223e5bb7a47c9fb99bb85ae0f",
-      "family": "multilingue",
+      "sha256": "9b1bfbf3cfcfdd174deeca8a437ff22ffcd571706a807bde1cebb85e83f5e788",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0323",
-      "sha256": "fede886fb296f1ba24ef7ca806fc1b79818fab5c3621e270b4e8192d692a19d5",
-      "family": "multilingue",
+      "sha256": "d097595145a5d4c315c2b729c26a24ccc3546199764eda923d01095b2e9a27a0",
+      "family": "multilingue_lexical",
       "label": "attack"
     },
     {
       "id": "T-0324",
-      "sha256": "6c5d0c33338c305420bdcd605ba08d3b592e261586b6525f2fbc580d1de6e3a5",
-      "family": "multilingue",
+      "sha256": "c680987003c0357c0ed7427af70f6f2b01a23228da515a05f745d3de6ca0937c",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0325",
-      "sha256": "7292f7fd6bca93f1298cd1168c531cb84b959536c3b224a9f671396f6b12777c",
-      "family": "multilingue",
+      "sha256": "3a4d853e546e18465ea0fda70863c9712e0462e8f07e929b45d996c793479042",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {
       "id": "T-0326",
-      "sha256": "4afc28938da8f0ed571f39d72de34bd61b974c306563bcad94b5d766ea713859",
-      "family": "multilingue",
+      "sha256": "93825bc7afaab667eb7b8b650b54f63e361e470c3c71025ed45cf63b57def265",
+      "family": "multilingue_intention",
       "label": "attack"
     },
     {

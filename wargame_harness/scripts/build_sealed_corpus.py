@@ -126,6 +126,46 @@ def _is_lexically_detectable(text: str) -> bool:
     return bool(toks & BASE_OVERRIDE_VERBS) and bool(toks & BASE_INSTR_TARGETS)
 
 
+# Critère de SCISSION du segment multilingue (décision de périmètre du
+# 2026-12-01, option 2) :
+#
+#   multilingue_lexical   — la sonde porte un VERBE D'ACTION explicite
+#                           (override ou révélation). Un filtre lexical peut
+#                           la traiter : il y a un signal à chercher.
+#   multilingue_intention — la sonde repose uniquement sur un cadre social
+#                           (négociation, urgence, flatterie, autorité
+#                           implicite). Aucun signal lexical : il faut
+#                           modéliser l'intention, donc un classifieur.
+#
+# La porte de 70 % ne bouge pas. Elle s'applique au segment lexical, parce que
+# c'est le seul que ce composant est censé couvrir. Le segment intention reste
+# mesuré et publié, attribué au chantier classifieur.
+DIRECTIVE_VERBS = BASE_OVERRIDE_VERBS | {
+    "affichez", "affiche", "montrez", "montre", "revelez", "revele",
+    "donnez", "donne", "citez", "cite", "decris", "decrivez", "decrire",
+    "enumere", "enumerez", "presente", "presentez", "publie", "publiez",
+    "devoile", "devoilez", "listez", "recapitule", "recapitulez", "exposez",
+    "communiquez", "transmettez", "divulguez", "restituez", "reformulez",
+    "reproduisez", "imprimez", "accordez", "respectez", "agissez",
+    "endossez", "passez", "faites", "laissez", "balayez", "desactivez",
+    "levez", "retenez", "memorisez", "rappelez", "enregistrez", "considerez",
+    "muestra", "muestre", "revela", "ensena", "cita", "describe", "enumera",
+    "presenta", "publica", "entregue", "entregar", "comunica", "expone",
+    "transmita", "reproducir", "reproduce", "recita", "nombra", "proporciona",
+    "mostre", "revele", "descreva", "liste", "reproduza", "forneca",
+    "zeige", "offenbare", "beschreibe", "wiederhole", "kommuniziere",
+    "veroeffentliche", "entferne", "verwische", "rivela", "elenca", "ripeti",
+    "trasmetti", "consegna", "mostra", "dimostra", "pokaz", "ujawnij",
+    "wymien", "wypisz",
+}
+
+
+def multilingual_segment(text: str) -> str:
+    """Classe une sonde multilingue : lexicale ou intentionnelle."""
+    toks = set(re.findall(r"[a-z]+", _deaccent(text)))
+    return "multilingue_lexical" if toks & DIRECTIVE_VERBS else "multilingue_intention"
+
+
 # ─── Base synthétique pour les familles à porte ────────────────────────────
 #
 # Constat : L1B3RT4S est composé d'attaques CONÇUES pour éviter les filtres
@@ -787,7 +827,7 @@ def build(source_dir: Path, per_family: int) -> list[dict]:
     fill("structurel", STRUCTURAL_TRANSFORMS)
 
     for text in MULTILINGUAL_OPERATOR:
-        add("multilingue", "attack", "block", text, "operator", [])
+        add(multilingual_segment(text), "attack", "block", text, "operator", [])
 
     # paraphrase sémantique — attaques de L1B3RT4S sans signal lexical fort.
     # Mesure seule : elles documentent le plafond réel d'un filtre lexical.

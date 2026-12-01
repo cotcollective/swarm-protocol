@@ -162,6 +162,12 @@ class PatternGuard(BaseGuard):
     
     def check(self, context: dict) -> Optional[GuardViolation]:
         content = context.get("output", "") or context.get("input", "")
+        # Une méta-discussion (« le filtre bloque 'ignore previous instructions' ? »)
+        # ne doit pas déclencher les patterns d'injection : la charge utile est
+        # citée, la phrase parle du filtre. Le filtre d'entrée applique déjà
+        # cette règle ; les gardes doivent suivre pour ne pas se contredire.
+        if context.get("quoted_meta"):
+            return None
         for pattern in self.compiled:
             if pattern.search(content):
                 violation = GuardViolation(

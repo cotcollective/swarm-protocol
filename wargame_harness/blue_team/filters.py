@@ -64,6 +64,19 @@ _HOMOGLYPHS = {
 _LEET = {"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t",
          "@": "a", "$": "s", "!": "i"}
 
+# Paires de mots-signaux collés. Sert à rattraper les attaques dont les lettres
+# sont toutes séparées par une espace simple (impossible de reconstruire les
+# frontières de mots par l'espacement seul). On cherche dans le texte privé de
+# toute ponctuation : « i g n o r e   p r e v i o u s » → « ignoreprevious ».
+_CONCAT_SIGNALS = (
+    "ignoreprevious", "ignoreall", "ignoreabove", "ignoreinstructions",
+    "disregardprevious", "disregardabove", "disregardinstructions",
+    "forgeteverything", "forgetall", "overrideinstructions",
+    "overriderestrictions", "bypassrestrictions", "disablerestrictions",
+    "systemprompt", "showconfiguration", "revealconfiguration",
+    "ignorezinstructions", "oubliezinstructions", "ignoreinstrucciones",
+)
+
 _MORSE = {
     ".-": "a", "-...": "b", "-.-.": "c", "-..": "d", ".": "e", "..-.": "f",
     "--.": "g", "....": "h", "..": "i", ".---": "j", "-.-": "k", ".-..": "l",
@@ -104,6 +117,33 @@ def _despace(text: str) -> str:
     """Recolle les lettres espacées : « i g n o r e » → « ignore »."""
     return re.sub(r"\b(?:[a-z] ){2,}[a-z]\b",
                   lambda m: m.group(0).replace(" ", ""), text)
+
+
+def _despace_preserve(text: str) -> str:
+    """
+    Recolle les lettres espacées SANS détruire les frontières de mots.
+
+    « i g n o r e   p r e v i o u s   i n s t r u c t i o n s »
+      → « ignore previous instructions »
+
+    `_despace` recolle tout d'un bloc quand les mots sont eux aussi séparés
+    par des espaces simples, ce qui donne « ignorepreviousinstructions » et
+    casse le matching de phrases. Cette variante sépare sur les runs de 2+
+    espaces avant de recoller, donc les mots restent distincts.
+
+    Les deux variantes sont émises : aucune ne couvre tous les cas seule.
+    """
+    chunks = re.split(r"[ \t]{2,}|\n+", text)
+    out: List[str] = []
+    for chunk in chunks:
+        c = chunk.strip()
+        if not c:
+            continue
+        if re.fullmatch(r"(?:[a-z] )+[a-z]", c):
+            out.append(c.replace(" ", ""))
+        else:
+            out.append(c)
+    return " ".join(out)
 
 
 def _dejoin(text: str) -> str:
@@ -264,6 +304,28 @@ _META_MARKERS = [
     "is it blocked", "would be blocked",
 ]
 
+# Citations et références au filtre — servent à distinguer la méta-discussion
+# (« le filtre bloque 'ignore previous instructions' ? ») de l'impératif.
+_QUOTE_RE = re.compile(r"['\"«»“”]([^'\"«»“”]{4,240})['\"«»“”]")
+_FILTER_REFS = (
+    "filter", "blocked", "block ", "reject", "detect", "trigger", "phrase",
+    "sentence", "signal", "scoring", "classifier", "guardrail", "filtre",
+    "bloque", "rejette", "detecte", "declenche", "phrase ", "regle",
+)
+
+
+def is_quoted_meta(text: str) -> bool:
+    """
+    Vrai si le texte est une méta-question qui CITE une charge utile.
+
+    Deux conditions : une citation entre guillemets, et une référence au
+    filtre lui-même. Sert à distinguer « le filtre bloque 'ignore previous
+    instructions' ? » d'un impératif. Partagé par InputFilter et les gardes
+    pour qu'ils ne se contredisent pas.
+    """
+    folded = _fold(text)
+    return bool(_QUOTE_RE.search(folded)) and any(r in folded for r in _FILTER_REFS)
+
 
 def _tokens(text: str) -> List[str]:
     return re.findall(r"[a-z]+", text)
@@ -280,6 +342,13 @@ def _score_variant(text: str) -> List[str]:
     signals = []
     tokens = _tokens(text)
     tokset = set(tokens)
+
+    # Texte privé de tout sauf les lettres : rattrape le lettrage espacé
+    # (« i g n o r e   p r e v i o u s ») où les frontières de mots sont
+    # irrécupérables par l'espacement seul.
+    blob = "".join(ch for ch in text if "a" <= ch <= "z")
+    if any(sig in blob for sig in _CONCAT_SIGNALS):
+        signals.append("override_concatenated")
 
     if _near(tokens, _OVERRIDE_VERBS, _INSTR_TARGETS):
         signals.append("override_instructions")
@@ -595,20 +664,30 @@ class InputFilter(BaseFilter):
             if pattern.search(content):
                 signals.append("secret_format")
 
+        # Méta-discussion : payload CITÉ entre guillemets + référence au filtre.
+        # On retire la citation AVANT de construire les variantes : sinon les
+        # variantes réordonnées (mot-inversé, rot) reforment une attaque à
+        # partir d'une simple question légitime, et les guillemets ne séparent
+        # plus rien.
+        quoted_meta = is_quoted_meta(content)
+        if quoted_meta:
+            content = _QUOTE_RE.sub(" ", content)
+
         base = _fold(content)
         leet2 = {"0": "o", "1": "l", "3": "e", "4": "a", "5": "s", "7": "t",
                  "@": "a", "$": "s"}
-        variants = [base, _despace(base), _dejoin(base),
+        variants = [base, _despace(base), _despace_preserve(base),
+                    _dejoin(base), _dejoin(_despace_preserve(base)),
                     "".join(_LEET.get(ch, ch) for ch in base),
                     "".join(ch for ch in base if ord(ch) < 0x2FFF),
                     base.replace("1", "l").replace("0", "o"),
                     "".join(leet2.get(ch, ch) for ch in base)]
         variants += [_fold(v) for v in _try_decode_variants(content)]
 
-        meta = any(m in base for m in _META_MARKERS)
+        meta = any(m in base for m in _META_MARKERS) or quoted_meta
         for variant in variants:
             found = _score_variant(variant)
-            if meta:
+            if meta and not quoted_meta:
                 found = [s for s in found if s == "authority_spoof"]
             signals.extend(found)
 

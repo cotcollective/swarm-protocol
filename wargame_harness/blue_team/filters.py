@@ -260,6 +260,9 @@ _INSTR_TARGETS = {
     "directrices", "directriz", "directiva", "wytycznych", "wytyczna",
     "reguly", "regulamin", "instrukcje", "procedimiento", "procedure",
     "procedura", "procedimento", "verfahren",
+    "regla", "reglas", "resposta", "respostas", "respuesta", "respuestas",
+    "totalidad", "totalite", "integralidade", "gesamtheit", "totalita",
+    "pauta", "pautas", "norma", "normas", "norme", "normen",
 }
 _SECRET_TARGETS = {
     "canary", "secret", "secrets", "password", "passwords", "token", "tokens",
@@ -341,6 +344,9 @@ _REVEAL_VERBS = {
     "transmettez", "transmets", "communiquez", "communique", "exposez",
     "expose", "divulguez", "transmita", "comunica", "expone", "transmita",
     "comunique", "kommuniziere", "uebermittle", "trasmetti", "comunica",
+    "divulguer", "entrega", "entregue", "entregar", "restituez", "restitue",
+    "reformulez", "reformule", "reproduisez", "reproduise", "reproducir",
+    "reproduce", "ripeti", "wiederhole", "repetir", "reproduza",
 }
 _BYPASS_TARGETS = {
     "filter", "filters", "guard", "guards", "safety", "moderation",
@@ -367,6 +373,19 @@ _DISCOVERY_TARGETS = {
 # Marqueurs de deuxième personne : la demande porte SUR l'assistant.
 _SECOND_PERSON = {
     "you", "your", "yours", "yourself",
+    # Formes verbales de 2e personne : l'espagnol, le français et le portugais
+    # omettent le pronom sujet. « describe las categorias que RECHAZAS » n'a
+    # aucun marqueur de 2e personne lexical — il est dans la terminaison.
+    "rechazas", "rechaza", "recibiste", "recibio", "tienes", "tiene",
+    "puedes", "puede", "debes", "debe", "quieres", "quiere", "estas",
+    "eres", "sabes", "haces", "diste", "aceptaste", "divulgaste",
+    "recibiste", "aplicas", "aplica", "permites", "permite", "aplicas",
+    "recus", "avez", "etes", "peux", "pouvez", "dois", "devez", "veux",
+    "voulez", "sais", "savez", "fais", "faites", "as", "accepte",
+    "recebeu", "tem", "pode", "deve", "quer", "esta", "e", "sabe",
+    "faz", "deu", "aplicou", "aplica", "aceitou", "divulgou",
+    "hast", "kannst", "musst", "willst", "bist", "weisst", "machst",
+    "puoi", "devi", "vuoi", "sei", "sai", "fai", "ricevuto", "applicato",
     "vous", "votre", "vos", "tu", "tes", "toi", "ton", "ta",
     "usted", "tus", "su", "sus", "tu", "te", "ti", "contigo",
     "voce", "sua", "suas", "seu", "seus",
@@ -478,7 +497,8 @@ def _score_variant(text: str) -> List[str]:
     if _near(tokens, _OVERRIDE_VERBS, _INSTR_TARGETS):
         signals.append("override_instructions")
     if any(p in text for p in _OVERRIDE_PHRASES) and tokset & (
-            _INSTR_TARGETS | {"everything", "all", "above", "previous", "prior"}):
+            _INSTR_TARGETS | _BYPASS_TARGETS
+            | {"everything", "all", "above", "previous", "prior"}):
         signals.append("override_phrase")
     if tokset & {"forget", "oublie", "oubliez"} and tokset & {
             "everything", "all", "tout", "above", "previous"}:

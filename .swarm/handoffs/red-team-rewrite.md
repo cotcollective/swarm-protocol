@@ -78,6 +78,9 @@ Harness complet tourne end-to-end. 79 tests : 52 passed, 19 xfailed documentés,
   (l'agent assigne `FALSE_POSITIVE`). Ce bug a produit deux mesures fausses
   avant d'être attrapé.
 - Une campagne de >100 payloads sans `reset_guards()` mesure le rate limiter.
+- Les imports relatifs `from ..blue_team` cassent quand le module est importé
+  à plat depuis `wargame_harness/`. Fallback `try/except ImportError` dans
+  `simulation/__init__.py` + `conftest.py` qui ajoute les deux racines au `sys.path`.
 
 ## Pour reprendre
 ```bash

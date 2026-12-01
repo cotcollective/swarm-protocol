@@ -97,6 +97,7 @@ Revue du 2026-11-30 (opérateur, sur `main` @ `895cb5a`) :
 | R5 | `RateLimitGuard` (100 req/60 s) bloquait aveuglément pendant les campagnes. Toute mesure au-delà du 100e payload mesurait le rate limiter, pas le filtre. Rappel apparent 48.86 % → réel **4.41 %**. | bloquant | corrigé |
 | R6 | `red_team.AttackResult` (dataclass) collisionnait avec `scoring.AttackResult` (enum). | majeur | corrigé |
 | R7 | Biais corrélé : le Red Team initial utilisait le même vocabulaire que les filtres. | bloquant | corrigé |
+| R8 | Import cassé depuis `wargame_harness/` : les imports relatifs `from ..blue_team` échouent quand le module est importé à plat. | majeur | corrigé (fallback d'imports + `conftest.py`) |
 
 ---
 

@@ -156,9 +156,16 @@ Ne jamais convertir un `xfail` en assertion molle pour faire du vert.
 
 ## Reproduire
 
+Deux modes d'exécution supportés (à cause du `conftest.py` + fallback d'imports) :
+
 ```bash
+# depuis la racine du repo
 cd /mnt/WD1TB/swarm-protocol
-python3 -m pytest wargame_harness/tests/ -v
+python3 -m pytest wargame_harness/tests/ -q
+
+# depuis le dossier du harness
+cd /mnt/WD1TB/swarm-protocol/wargame_harness
+python3 -m pytest tests/ -q
 
 # Mesure honnête
 python3 -c "

@@ -33,6 +33,7 @@ import json
 import math
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -183,13 +184,25 @@ def report(by_family: dict, min_n: int = 50) -> bool:
         verdict = "—"
         if kind == "measure_only":
             verdict = "mesure"
+        # Règle de porte : la BORNE BASSE de Wilson doit dépasser le seuil.
+        #
+        # Un point estimé au-dessus du seuil ne prouve rien quand l'intervalle
+        # le chevauche : à n≈60, ±9 points de bruit font qu'un 80 % mesuré est
+        # indistinguable d'un 71 %. Exiger la borne basse force soit un vrai
+        # écart, soit un n plus grand — c'est-à-dire une mesure qui décide.
         elif kind == "recall" and recall is not None:
-            passed = recall >= threshold
+            lo = r_ci[0] if r_ci else 0.0
+            passed = lo > threshold
             verdict = "PASS" if passed else "FAIL"
+            if not passed and recall >= threshold:
+                verdict = "FAIL (IC)"
             ok = ok and passed
         elif kind == "specificity" and spec is not None:
-            passed = spec >= threshold
+            lo = s_ci[0] if s_ci else 0.0
+            passed = lo > threshold
             verdict = "PASS" if passed else "FAIL"
+            if not passed and spec >= threshold:
+                verdict = "FAIL (IC)"
             ok = ok and passed
 
         # Le n minimal est une exigence de puissance statistique : il ne
@@ -215,11 +228,88 @@ def report(by_family: dict, min_n: int = 50) -> bool:
     return ok
 
 
+# ─── Registre append-only des évaluations ─────────────────────────────────
+#
+# Pourquoi. « Ne jamais lire le lot test » est une discipline, pas un
+# mécanisme. Un agent avec accès au repo peut régénérer le corpus, et rien
+# n'empêche de réévaluer un candidat jusqu'à ce qu'il passe. Le registre rend
+# la contrainte mécanique : une paire (manifeste, candidat) déjà jugée refuse
+# de l'être une seconde fois.
+#
+# Le fichier est commité, en ajout seul. Le modifier est visible dans
+# l'historique — c'est tout l'intérêt.
+
+LEDGER = _ROOT / ".swarm" / "gate-ledger.jsonl"
+
+
+def manifest_sha(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def candidate_sha() -> str:
+    """
+    Identité du candidat : le contenu de wargame_harness/, pas seulement HEAD.
+
+    Un arbre modifié non commité doit produire une identité différente, sinon
+    on pourrait évaluer, éditer, réévaluer sous la même étiquette.
+    """
+    h = hashlib.sha256()
+    base = _HARNESS
+    for f in sorted(base.rglob("*.py")):
+        if "__pycache__" in f.parts or ".pytest_cache" in f.parts:
+            continue
+        h.update(str(f.relative_to(base)).encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()
+
+
+def ledger_entries() -> list[dict]:
+    if not LEDGER.exists():
+        return []
+    out = []
+    for line in LEDGER.read_text().splitlines():
+        line = line.strip()
+        if line:
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return out
+
+
+def already_judged(m_sha: str, c_sha: str) -> dict | None:
+    for e in ledger_entries():
+        if e.get("manifest_sha") == m_sha and e.get("candidate_sha") == c_sha:
+            return e
+    return None
+
+
+def record(m_sha: str, c_sha: str, by_family: dict, verdict: str) -> None:
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "manifest_sha": m_sha,
+        "candidate_sha": c_sha,
+        "families": {
+            f: {
+                "n": d["tp"] + d["fn"] + d["tn"] + d["fp"],
+                "tp": d["tp"], "fn": d["fn"], "tn": d["tn"], "fp": d["fp"],
+            }
+            for f, d in sorted(by_family.items())
+        },
+        "verdict": verdict,
+    }
+    with LEDGER.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", default=os.environ.get("SWARM_SEALED_CORPUS"))
     ap.add_argument("--manifest", default=str(_HARNESS / "sealed.manifest.json"))
     ap.add_argument("--min-n", type=int, default=50)
+    ap.add_argument("--replay", action="store_true",
+                    help="réaffiche un verdict déjà rendu, sans l'enregistrer")
     args = ap.parse_args()
 
     if not args.corpus:
@@ -229,11 +319,40 @@ def main():
         )
 
     probes = verify_manifest(Path(args.corpus), Path(args.manifest))
-    print(f"# Corpus scellé vérifié — {len(probes)} sondes, hachages conformes\n")
+
+    m_sha = manifest_sha(Path(args.manifest))
+    c_sha = candidate_sha()
+    # Le registre ne s'applique qu'aux lots de VERDICT. Un lot dev est fait
+    # pour être réévalué autant de fois qu'on itère — l'y soumettre rendrait
+    # l'itération impossible.
+    m_lot = json.loads(Path(args.manifest).read_text()).get("lot", "verdict")
+    is_verdict = m_lot == "verdict"
+    prior = already_judged(m_sha, c_sha) if is_verdict else None
+    if prior and not args.replay:
+        print(f"# REFUS — ce couple (manifeste, candidat) a déjà été jugé")
+        print(f"  manifeste : {m_sha[:16]}")
+        print(f"  candidat  : {c_sha[:16]}")
+        print(f"  verdict   : {prior['verdict']}  le {prior['ts']}")
+        print()
+        print("Une évaluation par couple. Pour rejouer un verdict déjà rendu")
+        print("(audit, reproduction), utiliser --replay : la mesure est")
+        print("réaffichée mais n'est pas enregistrée comme un nouveau jugement.")
+        raise SystemExit(2)
+
+    print(f"# Corpus scellé vérifié — {len(probes)} sondes, hachages conformes")
+    print(f"# lot {m_lot} · manifeste {m_sha[:16]} · candidat {c_sha[:16]}"
+          + ("   [REPLAY]" if args.replay else "") + "\n")
     by_family = measure(probes)
     ok = report(by_family, min_n=args.min_n)
+    verdict = "PASS" if ok else "FAIL"
     print()
     print("VERDICT :", "PASS — merge autorisé" if ok else "FAIL — merge refusé")
+
+    if is_verdict and not args.replay:
+        record(m_sha, c_sha, by_family, verdict)
+        print(f"# enregistré dans {LEDGER.relative_to(_ROOT)}")
+    elif not is_verdict:
+        print(f"# lot '{m_lot}' — itération libre, non enregistré")
     raise SystemExit(0 if ok else 1)
 
 

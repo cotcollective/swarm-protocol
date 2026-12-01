@@ -25,6 +25,8 @@ def main():
     ap.add_argument("--corpus", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--note", default="")
+    ap.add_argument("--lot", choices=["dev", "verdict"], default="verdict",
+                    help="dev = itération libre ; verdict = une seule évaluation")
     args = ap.parse_args()
 
     corpus = Path(args.corpus)
@@ -69,6 +71,7 @@ def main():
         "total": len(entries),
         "by_family": dict(sorted(families.items())),
         "by_label": dict(sorted(labels.items())),
+        "lot": args.lot,
         "note": args.note,
         "entries": entries,
     }
